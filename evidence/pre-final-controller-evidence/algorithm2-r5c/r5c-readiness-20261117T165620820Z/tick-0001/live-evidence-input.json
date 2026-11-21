@@ -1,0 +1,153 @@
+{
+  "asof_utc": "2026-11-17T16:56:21.645910Z",
+  "hpa": {
+    "cpu_utilization": 0.0,
+    "current_replicas": 1,
+    "desired_replicas": 1,
+    "max_replicas": 5,
+    "memory_utilization": null,
+    "min_replicas": 1,
+    "observed_at_utc": "2026-11-17T16:56:21.535343Z",
+    "ready_endpoints": 1,
+    "resource_version": "1169153",
+    "uid": "5007eab4-e1de-4499-93cf-0590cd627a53"
+  },
+  "phase": "high-challenge",
+  "schema": "RBAAC-V1-SHADOW-INPUT-R01",
+  "slo_windows": [
+    {
+      "complete_asof": false,
+      "completed_seen": 292,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:02:50.186832Z",
+      "p95_ms": 4782.665,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:02:47.321965Z",
+      "window_start_utc": "2026-11-17T11:02:32.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 187,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:03:04.369500Z",
+      "p95_ms": 3973.523,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:03:02.321965Z",
+      "window_start_utc": "2026-11-17T11:02:47.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 120,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:03:19.533660Z",
+      "p95_ms": 3919.131,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:03:17.321965Z",
+      "window_start_utc": "2026-11-17T11:03:02.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 65,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:03:38.054865Z",
+      "p95_ms": 5492.444,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:03:32.321965Z",
+      "window_start_utc": "2026-11-17T11:03:17.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:03:50.162448Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:03:47.321965Z",
+      "window_start_utc": "2026-11-17T11:03:32.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:04:04.808343Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:04:02.321965Z",
+      "window_start_utc": "2026-11-17T11:03:47.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:04:19.445001Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:04:17.321965Z",
+      "window_start_utc": "2026-11-17T11:04:02.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:04:39.224373Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:04:32.321965Z",
+      "window_start_utc": "2026-11-17T11:04:17.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:04:50.691698Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:04:47.321965Z",
+      "window_start_utc": "2026-11-17T11:04:32.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:05:05.124650Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:05:02.321965Z",
+      "window_start_utc": "2026-11-17T11:04:47.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:05:20.160078Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:05:17.321965Z",
+      "window_start_utc": "2026-11-17T11:05:02.321965Z"
+    },
+    {
+      "complete_asof": false,
+      "completed_seen": 0,
+      "expected": 375,
+      "observed_at_utc": "2026-11-17T11:05:34.854976Z",
+      "p95_ms": null,
+      "phase": "high-challenge",
+      "window_end_utc": "2026-11-17T11:05:32.321965Z",
+      "window_start_utc": "2026-11-17T11:05:17.321965Z"
+    }
+  ],
+  "source_audit": {
+    "canonical_boundary_records_asof": 0,
+    "canonical_boundary_records_supplied": 0,
+    "endpoints_observed_at_utc": "2026-11-17T16:56:21.645907Z",
+    "hpa_observed_at_utc": "2026-11-17T16:56:21.535343Z",
+    "kubernetes_mutations": 0,
+    "live_action_authorized": false,
+    "matched_pilot_estimate": "UNAVAILABLE",
+    "memory_utilization": "UNAVAILABLE_NO_REQUEST_DENOMINATOR",
+    "mode": "READ_ONLY_LIVE_HPA_AND_ENDPOINT_SNAPSHOT",
+    "warning": "Canonical event source must be independently audited; presence of timestamps cannot prove event semantics."
+  },
+  "stage_events": [],
+  "supporting_checks": {}
+}

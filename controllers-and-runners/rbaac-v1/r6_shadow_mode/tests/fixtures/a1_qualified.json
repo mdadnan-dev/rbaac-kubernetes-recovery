@@ -1,0 +1,55 @@
+{
+  "schema": "RBAAC-V1-R6-SHADOW-INPUT-R01",
+  "asof_utc": "2026-11-17T18:00:00Z",
+  "slo_windows": [
+    {
+      "window_end_utc": "2026-11-17T17:59:30Z",
+      "p95_ms": 180.0,
+      "complete_asof": true
+    },
+    {
+      "window_end_utc": "2026-11-17T17:59:45Z",
+      "p95_ms": 190.0,
+      "complete_asof": true
+    }
+  ],
+  "stage_events": [
+    {
+      "boundary": "T0",
+      "occurred_at_utc": "2026-11-17T17:58:00Z",
+      "qualified": true,
+      "provenance_attested": true
+    },
+    {
+      "boundary": "T1",
+      "occurred_at_utc": "2026-11-17T17:59:00Z",
+      "qualified": true,
+      "provenance_attested": true
+    }
+  ],
+  "supporting_checks": {
+    "T1_T2": {
+      "fresh_metrics_observation": true,
+      "hpa_decision_pending": true
+    }
+  },
+  "hpa": {
+    "min_replicas": 1,
+    "max_replicas": 5,
+    "current_replicas": 1,
+    "ready_endpoints": 1,
+    "pending_pods": 0,
+    "resource_version": "12345"
+  },
+  "action_evidence": {
+    "A1": {
+      "provenance_attested": true,
+      "matched_pairs": 3,
+      "benefit_estimate": 0.6,
+      "incremental_cpu": 0.1,
+      "cpu_safe_limit": 1.0,
+      "incremental_memory": 0.1,
+      "memory_safe_limit": 1.0
+    }
+  }
+}

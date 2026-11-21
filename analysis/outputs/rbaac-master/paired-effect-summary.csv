@@ -1,0 +1,7 @@
+﻿scenario,matched_blocks,target_metric,mean_rbaac_minus_c2_seconds,median_rbaac_minus_c2_seconds,bootstrap_95_ci_low,bootstrap_95_ci_high,inference
+S1_T1_T2,2,t1_t2_seconds,-56.19825,-56.19825,-64.321026,-48.075473,DESCRIPTIVE_ONLY_N_LT_3
+S2_T3_T6,1,t3_t6_seconds,-2.0,-2.0,,,DESCRIPTIVE_ONLY_N_LT_3
+S3_T6_T7,2,t6_t7_seconds,-39.853633,-39.853633,-40.153529,-39.553737,DESCRIPTIVE_ONLY_N_LT_3
+S4_T7_T8,2,t7_t8_seconds,-5.495466,-5.495466,-38.101808,27.110875,DESCRIPTIVE_ONLY_N_LT_3
+S5_CAPACITY,1,t7_t8_seconds,-64.244692,-64.244692,,,DESCRIPTIVE_ONLY_N_LT_3
+S6_NO_ACTION,1,t0_t1_seconds,,,,,DESCRIPTIVE_ONLY_N_LT_3

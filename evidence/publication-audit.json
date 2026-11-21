@@ -1,0 +1,21 @@
+﻿{
+    "schema":  "NET470-PUBLICATION-GITHUB-AUDIT-R02",
+    "generated_utc":  "2026-11-20T03:35:48.4165697Z",
+    "required_files_checked":  22,
+    "missing_required_files":  [
+
+                               ],
+    "total_files":  418,
+    "total_size_mb":  7.8,
+    "source_and_runner_files":  220,
+    "test_files":  43,
+    "oversized_files":  [
+                            null
+                        ],
+    "forbidden_files":  [
+                            null
+                        ],
+    "raw_rbaac_episode_files":  0,
+    "python_syntax_audit":  "PASS_IN_REVIEW_WORKSPACE_FOR_COLLECTED_PYTHON_SOURCES",
+    "evidence_scope":  "COMPACT_DERIVED_TABLES_CONFIGURATIONS_CODE_AND_FIGURES_RAW_EPISODES_EXCLUDED"
+}

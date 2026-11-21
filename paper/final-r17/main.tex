@@ -1,0 +1,206 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=0.55in,bottom=0.58in,left=0.58in,right=0.58in,columnsep=0.20in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,microtype,enumitem,caption,subcaption,titlesec,placeins}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\microtypesetup{expansion=false}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{4pt plus 1pt minus 2pt}\setlength{\floatsep}{3pt}\setlength{\intextsep}{3pt}
+\captionsetup{font=scriptsize,labelfont=bf,skip=2pt}
+\titleformat{\section}{\centering\normalfont\small\scshape}{\Roman{section}.}{0.4em}{}
+\titleformat{\subsection}{\normalfont\small\itshape}{\Alph{subsection}.}{0.4em}{}
+\titlespacing*{\section}{0pt}{4pt}{1.5pt}\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\setlist{nosep,leftmargin=1.05em}
+
+\title{\vspace{-0.43in}\bfseries\Large Recovery-Budget-Aware Adaptive Control for\\[-1mm]SLO-Constrained Kubernetes Microservices}
+\author{\normalsize Adnan Yunus Mohammed\\[-1mm]\small DePaul University, Chicago, IL, USA}
+\date{}
+
+\begin{document}
+\raggedbottom
+\maketitle\vspace{-0.27in}
+
+\begin{abstract}
+Horizontal Pod Autoscaling (HPA) can add replicas without restoring an end-to-end service-level objective (SLO), because recovery also depends on Pod provisioning, traffic activation, and application stabilization. This paper proposes Recovery-Budget-Aware Adaptive Control (RBAAC), an interpretable controller that observes canonical T0--T8 recovery boundaries, identifies the delayed stage, checks whether an available action can still affect it, and verifies the outcome. A frozen 125-episode C1--C5 evaluation first showed that the original utility-based C5 was slower and more expensive than tuned HPA (C2) at high load. The revised controller was then evaluated in 18 matched episodes across six professor-specified conditions: delayed HPA response, Pod provisioning, traffic activation, application stabilization, exhausted capacity, and SLO-compliant no action. All episodes passed evidence admission and accounted for 128,700 requests, with 128,696 completions. RBAAC reduced mean T1--T2 from 76.894 to 20.696 s ($-73.1\%$) and mean T6--T7 from 60.925 to 21.071 s ($-65.4\%$). It correctly avoided mutations for non-shortenable provisioning, exhausted capacity, and no-breach operation. T7--T8 results were mixed: the mean improved only 1.8\%, one block regressed, and the active capacity treatment increased replica cost. Decision correctness was 16/18. Because no scenario contains more than two matched blocks, the evidence demonstrates mechanism behavior and practical effects, not population-level superiority.
+\end{abstract}
+\noindent\textbf{Index Terms---}Kubernetes, microservices, SLO, autoscaling, recovery diagnosis, adaptive control.
+
+\section{Introduction and Related Work}
+Kubernetes HPA periodically changes replica counts from resource or application metrics \cite{k8shpa}. For latency-sensitive microservices, however, scaling is only one transition: the workload must be observed, a decision issued, Pods created and made ready, endpoints activated, queued work drained, and the SLO stabilized. A successful scale-out can therefore coexist with slow end-to-end recovery.
+
+Prior systems localize bottleneck services, predict demand, or translate SLO feedback into resource allocation. PBScaler combines bottleneck localization with replica optimization \cite{pbscaler}; FIRM uses telemetry and learning to identify critical services and contested resources \cite{firm}; Autothrottle maps SLO feedback to per-service control \cite{autothrottle}; and GRAF performs proactive resource allocation \cite{graf}. These systems motivate diagnosis-aware control, but do not use the complete realized Kubernetes recovery path as a budgeted state. RBAAC instead separates three questions: which stage is delayed, whether a safe action can still affect that stage, and whether the matched outcome improved.
+
+The work answers: \textbf{RQ1}, can T0--T8 evidence identify the injected dominant delay; \textbf{RQ2}, does an actionable stage-specific intervention reduce that delay relative to C2; and \textbf{RQ3}, does the local improvement also improve recovery/SLO behavior without excessive resource overhead? Contributions are: (i) a canonical recovery model and guarded controller; (ii) a 125-episode baseline that reveals original C5's failure; (iii) an 18-episode, six-scenario matched evaluation; and (iv) explicit no-action, restoration, right-censoring, and resource accounting.
+
+\section{Recovery Model and RBAAC}
+\subsection{Outcomes and Stage Diagnosis}
+Let $\ell(t)$ be windowed p95 latency and $\ell_{\mathrm{SLO}}$ its objective. A breach begins at $T_B$ after $K_b$ bad windows; stable recovery occurs at $T_R$ after $K_r$ good windows. Recovery duration is $R=T_R-T_B$, and normalized violation area is $V=\int_{T_B}^{T_R}\max(0,(\ell(t)-\ell_{\mathrm{SLO}})/\ell_{\mathrm{SLO}})dt$. An episode without observed recovery before horizon $\tau$ is right-censored and retained in RMST, rather than assigned an observed recovery at $\tau$. Resource overhead is processing replica-seconds; reliability is successful-request completion.
+
+The canonical boundaries are: T0 workload start; T1 first qualifying SLO observation; T2 scaling decision; T3 Pod creation; T4 scheduling; T5 container start; T6 readiness; T7 first traced request/new-endpoint activation; and T8 first compliant post-activation window. Thus $D_s=T_s-T_{s-1}$ and
+\begin{equation}
+R_p=T_8-T_0=\sum_{s=1}^{8}D_s .
+\end{equation}
+The evaluated bottlenecks are T1--T2 (HPA response), T3--T6 (provisioning), T6--T7 (activation), and T7--T8 (stabilization). With robust baseline budget $B_s=\max\{B_{\min},\operatorname{med}(D_s)+\rho\operatorname{MAD}(D_s)\}$, elapsed duration $d_s(t)$ gives excess $e_s=\max(0,(d_s-B_s)/B_s)$. Supporting evidence $g_s\in[0,1]$ and actionability $h_s\in\{0,1\}$ yield interpretable score $Q_s=e_sg_sh_s$.
+
+\subsection{Objective and Guarded Procedure}
+For policy $\pi$ and action set $\mathcal A$, RBAAC minimizes recovery with bounded replica and mutation cost:
+\begin{equation}
+\min_{\pi}J=\operatorname{RMST}_{\tau}(R_{\pi})+\lambda_rE[C_{\mathrm{rep}}]+\lambda_mE[N_{\mathrm{mut}}],
+\end{equation}
+subject to safe-action, available-capacity, one-active-intervention, cooldown, and restoration constraints. Guard $G_a(t)$ admits only feasible actions; $U_a=\alpha\hat b_{a,s}-(1-\alpha)c_a$ balances matched benefit and normalized cost. No action $A_0$ is mandatory if breach, actionability, capacity, or minimum-utility evidence is absent.
+
+The revised controller coordinates the professor-requested mechanisms. \emph{Actionability awareness} suppresses changes when desired capacity already meets the selected floor, the limit is reached, or the stage has passed. \emph{Queue-aware stabilization} evaluates p95, schedule-minus-completion backlog, and throughput; because this implementation lacks direct pending/in-flight telemetry, its T7--T8 capacity action is explicitly provisional rather than claimed as queue control. \emph{Recovery feedback} compares stage delay, RMST, SLO violation, completion, and replica cost, then verifies restoration.
+
+\noindent\fbox{\begin{minipage}{0.94\columnwidth}\scriptsize
+\textbf{Algorithm 1: Guarded RBAAC reconciliation}\par
+1. Update active stage $s$, elapsed delay $d_s$, and score $Q_s=e_sg_sh_s$.\par
+2. If breach is absent, $Q_s<\eta$, or $h_s=0$, emit $A_0$ and stop.\par
+3. Remove actions with $G_a(t)=0$ (capacity, safety, cooldown, or restoration failure).\par
+4. Compute $U_a$; if no feasible $U_a\ge\zeta$, emit $A_0$ and stop.\par
+5. Persist pre-state; execute the highest-utility bounded action once; record its receipt.\par
+6. Observe the stabilization interval; retain only on improvement, otherwise restore/rollback.\par
+7. Verify post-state and compute matched credit $\Gamma_s=(E_s^- - E_s^+)/E_s^-$.\par
+\end{minipage}}
+
+Implemented actions are bounded HPA response for T1--T2, targeted Ready-Pod activation for T6--T7, and a provisional bounded capacity burst for T7--T8. T3--T6, exhausted-capacity, and no-breach cases intentionally permit $A_0$.
+
+\section{Experimental Methodology}
+The three-service FastAPI application (Ingestion, Processing, Results) ran on single-node Minikube; Processing was the HPA target. Table~\ref{tab:parameters} consolidates the frozen settings used by the evaluated studies. Exact software releases and hardware details are retained in the repository environment manifest rather than inferred from episode outputs. Every arm emitted hash-linked canonical events, workload outcomes, action/restoration receipts, and reconciliation records.
+
+\begin{table*}[t]
+\caption{Frozen Experimental Parameters}
+\label{tab:parameters}\centering\scriptsize
+\begin{tabular}{@{}p{0.20\textwidth}p{0.25\textwidth}p{0.20\textwidth}p{0.25\textwidth}@{}}
+\toprule Parameter & Value & Parameter & Value \\
+\midrule
+Application / HPA target & 3 FastAPI services / Processing & SLO metric / threshold & p95 latency / 123.472 ms \\
+Cluster topology & Single-node Minikube & SLO window & 15 s \\
+Primary challenge rates & 5, 10, 15, 20, 25 requests/s & Breach / recovery streak & 2 bad / 8 good windows \\
+Primary phase durations & 60/180/300/30 s & Baseline HPA min/max & 1/5 replicas \\
+RBAAC phase durations & 300/300/30 s & HPA CPU target & 55\% \\
+RBAAC challenge rate & 20 requests/s (S1--S5); 5 (S6) & Calibrated T0--T1 budget & 20.157602 s \\
+Matched blocks & 2 (S1/S3/S4); 1 (S2/S5/S6) & RMST horizons & 300 s primary; 600 s final \\
+Primary repetitions & 5 randomized blocks/cell & Final campaign size & 18 admitted episodes \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The frozen lineage is C1 default HPA, C2 tuned HPA, C3 diagnosis only, C4 guarded floor rule, and C5 utility-based replica floor. The primary study used five randomized blocks per load/arm (125 episodes). The final RBAAC campaign used matched C2/RBAAC pairs: two blocks for S1, S3, and S4; one for S2, S5, and S6 (18 episodes). Table~\ref{tab:scenarios} records the controlled fault and expected response. Sixteen scaling episodes had canonical T0--T8 evidence except one valid T8-right-censored C2 episode; two no-scale S6 episodes correctly marked T2--T8 not applicable. With at most two blocks per scenario, paired effects and bootstrap ranges are descriptive, not inferential.
+
+\begin{table*}[t]
+\caption{Controlled Scenario Design and Predeclared RBAAC Behavior}
+\label{tab:scenarios}\centering\scriptsize
+\begin{tabular}{@{}lllp{0.42\textwidth}@{}}
+\toprule Scenario & Target & Controlled condition & Expected controller behavior \\
+\midrule
+S1 & T1--T2 & 60-s HPA scale-up stabilization & Detect budget excess; apply bounded response; restore HPA \\
+S2 & T3--T6 & 30-s Pod startup delay & Diagnose provisioning; no ineffective mutation to active Pod \\
+S3 & T6--T7 & Ready endpoint traffic gate & Activate selected ready Pod rather than add replicas \\
+S4 & T7--T8 & Processing pressure/backlog proxy & Act only with complete bad SLO window, backlog and throughput deficit; verify cost/benefit \\
+S5 & Capacity & Namespace Pod quota exhausted & Refuse unreachable capacity mutation \\
+S6 & No action & 5 requests/s, SLO compliant, no scale-out & No mutation; T2--T8 structurally not applicable \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Performance Evaluation}
+\subsection{Baseline Failure and Revised Results}
+The primary C1--C5 study prevented a misleading success claim. At 20 requests/s, C2 and original C5 both recovered in 5/5 episodes, but C5 conditional 300-s RMST was 253.595 s versus 203.666 s for C2 (24.5\% slower). C5 also increased mean SLO-violation duration by 42 s and replica cost by 241.574 replica-seconds. At 25 requests/s, C2 recovered in 3/5 episodes while C5 recovered in 0/5. Original C5 therefore motivated the actionability and stage-specific redesign.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/primary_recovery.png}
+\caption{Frozen 125-episode C1--C5 comparison. Recovery estimates retain right-censored episodes and distinguish qualifying breaches, recoveries, censoring, and no-breach runs. Original C5 does not outperform tuned HPA.}
+\label{fig:primary}
+\end{figure*}
+
+Table~\ref{tab:results} and Fig.~\ref{fig:target} summarize the final campaign. For S1, RBAAC reduced T1--T2 from 76.894 to 20.696 s, a 56.198-s improvement; the mean matched credit $\Gamma_{1}=0.731$, with both blocks positive (0.702, 0.754). Its 600-s recovery RMST fell from 530.078 to 480.575 s, although four of 15,300 RBAAC requests failed and each episode required apply/restore mutations. For S3, activation reduced T6--T7 from 60.925 to 21.071 s; $\Gamma_{3}=0.654$ and both blocks again agreed (0.651, 0.657). T0--T8 fell from 347.753 to 150.000 s, but stable-recovery RMST slightly worsened from 400.253 to 405.396 s. The controller repaired the targeted Kubernetes transition without removing later application delay.
+
+S2 correctly selected no action because an injected startup delay on an already-created Pod was not shorten-able through the available active-Pod action. S5 observed quota usage at its hard limit and issued no mutation. S6 completed 3,150/3,150 requests in each arm, produced no breach, retained one processing replica, and made no mutation. These are guard-correctness results, not latency wins.
+
+\begin{table*}[t]
+\caption{Final 18-Episode Matched Results (Target Stage Unless Noted)}
+\label{tab:results}\centering\scriptsize
+\begin{tabular}{@{}llrrrrp{0.37\textwidth}@{}}
+\toprule & & Blocks & C2 (s) & RBAAC (s) & Change & Interpretation \\
+\midrule
+S1 & T1--T2 & 2 & 76.894 & 20.696 & $-73.1\%$ & Consistent reduction; recovery RMST $-49.503$ s; four treatment failures \\
+S2 & T3--T6 & 1 & 42.000 & 40.000 & $-4.8\%$ & Correct no-action; difference is run variation, not treatment effect \\
+S3 & T6--T7 & 2 & 60.925 & 21.071 & $-65.4\%$ & Consistent stage reduction; stable-recovery RMST did not improve \\
+S4 & T7--T8 & 2 & 299.137 & 293.641 & $-1.8\%$ & Mixed blocks; active burst added 370.915 replica-seconds \\
+S5 & T7--T8$^*$ & 1 & 202.686 & 138.442 & $-31.7\%$ & Correct capacity-exhausted no-action; timing difference is descriptive \\
+S6 & T0--T1 & 1 & 18.243 & 18.163 & $-0.4\%$ & No breach/scale-out; T2--T8 not applicable \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$Observed stage only; intervention was prohibited by exhausted capacity.}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_targeted_stage_delays.png}
+\caption{Matched target-stage delays. S1 and S3 improve consistently; S4 changes direction across blocks; S2 is a one-block no-action control.}
+\label{fig:target}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_recovery_and_violation.png}
+\caption{End-to-end T0--T8 and breach-to-recovery outcomes. Triangles denote right-censoring and are not converted into observed recovery times. S6 is omitted because no breach occurred.}
+\label{fig:recovery}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig4_s3_timeseries.png}
+\caption{Representative S3 matched block. Targeted activation advances T7, while subsequent p95 behavior shows why local stage improvement and stable SLO recovery are evaluated separately.}
+\label{fig:s3}
+\end{figure*}
+
+\subsection{Stabilization, Resource Cost, and Reliability}
+S4 remains unresolved. In block 1, complete-window p95, backlog-proxy, and throughput gates authorized a bounded burst. T7--T8 fell 38.102 s and censored/observed violation duration fell 155.326 s, but replica cost increased 370.915 replica-seconds. In block 2, the predeclared gate was not reached, neither arm acted, and RBAAC was 27.111 s slower. The two-block mean changed only from 299.137 to 293.641 s, while replica cost increased from 2940.012 to 3158.895 replica-seconds. Figure~\ref{fig:s4} shows why more replicas are not equivalent to direct queue control.
+
+Complete-window violation area $V$ was computable for all 16 breached episodes; S6 had no breach and therefore no applicable area. Mean $V$ worsened in S1 (1032.460 to 1233.307 normalized-seconds) despite its T1--T2 gain, but improved in S3 (668.890 to 433.053). S4 fell from 1183.017 to 110.969; this is descriptive, not wholly causal, because block 2 contained no controller action. These results reinforce that target-stage credit, violation severity, and stable recovery are distinct outcomes.
+
+Across all six scenarios, 128,696/128,700 requests completed (99.9969\%). RBAAC made eight mutations: four in S1, two in S3, and two in the active S4 block. All recorded temporary configurations were restored. Decision correctness was 16/18 (88.9\%); both misses were S4 block-2 gate-not-reached decisions, not unsafe actions. This is action-selection accuracy, not a separate diagnosis-accuracy estimate: the frozen action schema did not persist an independent diagnosed-stage label. Figure~\ref{fig:resource} reports replica-seconds, completion, and mutation counts. RQ1 is supported by stage-delay evidence for each controlled injection, but formal diagnostic accuracy remains future work. RQ2 is supported for S1/S3 and by correct refusal in S2/S5/S6. RQ3 is supported by the S1 recovery point estimate, but not by S3 stable RMST or mixed S4 behavior.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_resource_and_reliability.png}
+\caption{Replica cost, successful-request completion, and controller mutations across all six scenarios.}\label{fig:resource}
+\vspace{3pt}
+\includegraphics[width=0.90\textwidth]{figures/fig5_s4_timeseries.png}
+\caption{Representative S4 matched block: p95, schedule-minus-completion backlog proxy, and processing replicas.}\label{fig:s4}
+\end{figure*}
+
+\FloatBarrier
+
+\section{Discussion, Limitations, and Conclusion}
+The evidence supports a stage-dependent conclusion. Original C5 consumed more capacity and recovered more slowly than C2; revised RBAAC produced large, repeatable local gains when its mechanism directly matched T1--T2 or T6--T7. Safe refusal was also a correct control outcome. However, local stage repair did not always shorten stable recovery, and the S4 capacity burst was inconsistent and costly.
+
+\begin{table}[t]
+\caption{Professor Requirements and Frozen Evidence}
+\label{tab:requirements}\centering\scriptsize
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule Requirement & Evidence and qualification \\
+\midrule
+Actionability & S2/S5/S6 refused ineffective, exhausted, or unnecessary changes; S1/S3 used bounded actions. \\
+Queue awareness & S4 used complete p95, backlog proxy, throughput, and replicas; direct pending/in-flight and application concurrency remain absent. \\
+Recovery feedback & Stage delay, RMST, violation duration/area, completion, replica-seconds, mutation, and restoration were checked; automatic non-improvement rollback was not separately exercised. \\
+Multiple bottlenecks & S1--S6 cover T1--T2, T3--T6, T6--T7, T7--T8, exhausted capacity, and no-action conditions. \\
+Fair comparison & Matched C2/RBAAC blocks, canonical T0--T8 evidence, right-censoring, and frozen manifests; replication remains limited. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Six limitations bound the claims: only one or two matched blocks per scenario; one right-censored S1 control; no independent diagnosed-stage label; a schedule-minus-completion proxy rather than direct pending/in-flight queue telemetry; capacity support rather than application concurrency/admission control in S4; and a single-node local cluster. Consequently, the paper does not claim statistical or production-wide superiority. Future work should add randomized repetitions, direct queue telemetry, bounded application concurrency, and online rollback after non-improvement.
+
+RBAAC nevertheless completes the required multi-scenario diagnosis-and-action evaluation: it identifies dominant recovery stages, chooses effective bounded actions where available, refuses ineffective/unnecessary mutations, verifies restoration, and reports performance and resource tradeoffs. The implementation, configurations, frozen manifests, validation pipeline, and figures are available at \url{https://github.com/mdadnan-dev/slo-aware-kubernetes-recovery}.
+
+\begin{thebibliography}{5}\scriptsize
+\bibitem{k8shpa} Kubernetes, ``Horizontal Pod Autoscaling,'' Kubernetes Documentation. [Online]. Available: \url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/}.
+\bibitem{pbscaler} S. Xie et al., ``PBScaler: A bottleneck-aware autoscaling framework for microservice-based applications,'' \emph{IEEE Trans. Services Comput.}, vol. 17, no. 2, pp. 604--616, 2024.
+\bibitem{firm} H. Qiu et al., ``FIRM: An intelligent fine-grained resource management framework for SLO-oriented microservices,'' in \emph{Proc. OSDI}, 2020, pp. 805--825.
+\bibitem{autothrottle} Z. Wang et al., ``Autothrottle: A practical bi-level approach to resource management for SLO-targeted microservices,'' in \emph{Proc. NSDI}, 2024, pp. 149--165.
+\bibitem{graf} J. Park et al., ``Graph neural network-based SLO-aware proactive resource autoscaling framework for microservices,'' \emph{IEEE/ACM Trans. Netw.}, vol. 32, no. 4, pp. 3331--3346, 2024.
+\end{thebibliography}
+\end{document}

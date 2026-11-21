@@ -1,0 +1,123 @@
+{
+  "schema": "NET470-RBAAC-MASTER-ANALYSIS-VALIDATION-R01",
+  "manifest_schema": "NET470-RBAAC-MASTER-18-EPISODE-MANIFEST-R01",
+  "episode_count": 18,
+  "valid_episode_count": 18,
+  "invalid_episode_count": 0,
+  "right_censored_t8_count": 1,
+  "no_scale_count": 2,
+  "decision_correct_count": 16,
+  "validation": [
+    {
+      "episode": "s1-t1t2-c2-20261118T093706309Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261118T095702195Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261119T020934246Z",
+      "errors": [],
+      "warnings": [
+        "VALID_RIGHT_CENSORED_T8"
+      ]
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261119T024532364Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261118T103908262Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261118T105817725Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s3-t6t7-c2-20261118T115622091Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261118T120922373Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261118T180116253Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261118T181746630Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-c2-20261118T132805950Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261118T134500682Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-c2-20261118T183408527Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261118T185025458Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261118T142727199Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261118T145025654Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261118T163824324Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261118T165745840Z",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "limitations": [
+    "The 18-episode design is exploratory and uneven across scenarios",
+    "S1, S3 and S4 have two matched blocks; S2, S5 and S6 have one",
+    "Backlog is schedule-minus-completion unless direct queue telemetry exists",
+    "T8-only censoring is retained rather than imputed as observed recovery",
+    "No universal superiority claim is supported"
+  ]
+}

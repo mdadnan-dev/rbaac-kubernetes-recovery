@@ -1,0 +1,378 @@
+﻿{
+    "captured_utc":  "2026-11-17T09:16:51.6917899Z",
+    "context":  "net470-v3",
+    "namespace":  "net470-v3",
+    "service_name":  "processing",
+    "hpa":  {
+                "apiVersion":  "autoscaling/v2",
+                "kind":  "HorizontalPodAutoscaler",
+                "metadata":  {
+                                 "annotations":  {
+                                                     "kubectl.kubernetes.io/last-applied-configuration":  "{\"apiVersion\":\"autoscaling/v2\",\"kind\":\"HorizontalPodAutoscaler\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"processing\",\"app.kubernetes.io/part-of\":\"net470-v3\",\"net470.depaul.edu/baseline\":\"class-project-v1-1\"},\"name\":\"processing-hpa\",\"namespace\":\"net470-v3\"},\"spec\":{\"behavior\":{\"scaleDown\":{\"policies\":[{\"periodSeconds\":60,\"type\":\"Percent\",\"value\":100}],\"selectPolicy\":\"Max\",\"stabilizationWindowSeconds\":300},\"scaleUp\":{\"policies\":[{\"periodSeconds\":60,\"type\":\"Pods\",\"value\":4},{\"periodSeconds\":60,\"type\":\"Percent\",\"value\":100}],\"selectPolicy\":\"Max\",\"stabilizationWindowSeconds\":0}},\"maxReplicas\":5,\"metrics\":[{\"resource\":{\"name\":\"cpu\",\"target\":{\"averageUtilization\":55,\"type\":\"Utilization\"}},\"type\":\"Resource\"}],\"minReplicas\":1,\"scaleTargetRef\":{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"name\":\"processing\"}}}\n"
+                                                 },
+                                 "creationTimestamp":  "2026-10-06T12:20:28Z",
+                                 "generation":  322,
+                                 "labels":  {
+                                                "app.kubernetes.io/name":  "processing",
+                                                "app.kubernetes.io/part-of":  "net470-v3",
+                                                "net470.depaul.edu/baseline":  "class-project-v1-1"
+                                            },
+                                 "name":  "processing-hpa",
+                                 "namespace":  "net470-v3",
+                                 "resourceVersion":  "1148637",
+                                 "uid":  "5007eab4-e1de-4499-93cf-0590cd627a53"
+                             },
+                "spec":  {
+                             "behavior":  {
+                                              "scaleDown":  {
+                                                                "policies":  [
+                                                                                 {
+                                                                                     "periodSeconds":  60,
+                                                                                     "type":  "Percent",
+                                                                                     "value":  100
+                                                                                 }
+                                                                             ],
+                                                                "selectPolicy":  "Max",
+                                                                "stabilizationWindowSeconds":  300
+                                                            },
+                                              "scaleUp":  {
+                                                              "policies":  [
+                                                                               {
+                                                                                   "periodSeconds":  60,
+                                                                                   "type":  "Pods",
+                                                                                   "value":  4
+                                                                               },
+                                                                               {
+                                                                                   "periodSeconds":  60,
+                                                                                   "type":  "Percent",
+                                                                                   "value":  100
+                                                                               }
+                                                                           ],
+                                                              "selectPolicy":  "Max",
+                                                              "stabilizationWindowSeconds":  0
+                                                          }
+                                          },
+                             "maxReplicas":  5,
+                             "metrics":  [
+                                             {
+                                                 "resource":  {
+                                                                  "name":  "cpu",
+                                                                  "target":  {
+                                                                                 "averageUtilization":  55,
+                                                                                 "type":  "Utilization"
+                                                                             }
+                                                              },
+                                                 "type":  "Resource"
+                                             }
+                                         ],
+                             "minReplicas":  1,
+                             "scaleTargetRef":  {
+                                                    "apiVersion":  "apps/v1",
+                                                    "kind":  "Deployment",
+                                                    "name":  "processing"
+                                                }
+                         },
+                "status":  {
+                               "conditions":  [
+                                                  {
+                                                      "lastTransitionTime":  "2026-11-14T02:12:04Z",
+                                                      "message":  "recent recommendations were higher than current one, applying the highest recent recommendation",
+                                                      "reason":  "ScaleDownStabilized",
+                                                      "status":  "True",
+                                                      "type":  "AbleToScale"
+                                                  },
+                                                  {
+                                                      "lastTransitionTime":  "2026-11-17T09:16:21Z",
+                                                      "message":  "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                                                      "reason":  "ValidMetricFound",
+                                                      "status":  "True",
+                                                      "type":  "ScalingActive"
+                                                  },
+                                                  {
+                                                      "lastTransitionTime":  "2026-11-17T09:16:21Z",
+                                                      "message":  "the desired count is within the acceptable range",
+                                                      "reason":  "DesiredWithinRange",
+                                                      "status":  "False",
+                                                      "type":  "ScalingLimited"
+                                                  },
+                                                  {
+                                                      "lastTransitionTime":  "2026-10-06T13:01:39Z",
+                                                      "message":  "the HPA controller did not scale the workload to zero",
+                                                      "reason":  "NotScaledToZero",
+                                                      "status":  "False",
+                                                      "type":  "ScaledToZero"
+                                                  }
+                                              ],
+                               "currentMetrics":  [
+                                                      {
+                                                          "resource":  {
+                                                                           "current":  {
+                                                                                           "averageUtilization":  0,
+                                                                                           "averageValue":  "3m"
+                                                                                       },
+                                                                           "name":  "cpu"
+                                                                       },
+                                                          "type":  "Resource"
+                                                      }
+                                                  ],
+                               "currentReplicas":  1,
+                               "desiredReplicas":  1,
+                               "lastScaleTime":  "2026-11-14T02:30:12Z",
+                               "observedGeneration":  322
+                           }
+            },
+    "endpointslices":  {
+                           "apiVersion":  "v1",
+                           "items":  [
+                                         {
+                                             "addressType":  "IPv4",
+                                             "apiVersion":  "discovery.k8s.io/v1",
+                                             "endpoints":  [
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.8"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "ingestion-94cf5fbb5-ch59m",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "31ef2275-8002-4a86-b96c-f63a6ff87a70"
+                                                                                 }
+                                                               },
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.5"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "ingestion-94cf5fbb5-d8knt",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "41ca7b83-2ca0-4e3d-b70f-f3c65674ca4d"
+                                                                                 }
+                                                               },
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.4"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "ingestion-94cf5fbb5-pzvms",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "f949937f-e7d0-4fbb-a491-02dd97026962"
+                                                                                 }
+                                                               },
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.2"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "ingestion-94cf5fbb5-f75fk",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "089a8639-105b-4d20-bf20-70100658df4a"
+                                                                                 }
+                                                               },
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.6"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "ingestion-94cf5fbb5-fkpn4",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "d2d33112-01e4-489a-8313-cd99c6386be2"
+                                                                                 }
+                                                               }
+                                                           ],
+                                             "kind":  "EndpointSlice",
+                                             "metadata":  {
+                                                              "annotations":  {
+                                                                                  "endpoints.kubernetes.io/last-change-trigger-time":  "2026-11-17T09:14:43Z"
+                                                                              },
+                                                              "creationTimestamp":  "2026-10-04T05:36:36Z",
+                                                              "generateName":  "ingestion-",
+                                                              "generation":  486,
+                                                              "labels":  {
+                                                                             "app.kubernetes.io/name":  "ingestion",
+                                                                             "app.kubernetes.io/part-of":  "net470-v3",
+                                                                             "endpointslice.kubernetes.io/managed-by":  "endpointslice-controller.k8s.io",
+                                                                             "kubernetes.io/service-name":  "ingestion"
+                                                                         },
+                                                              "name":  "ingestion-lbwr6",
+                                                              "namespace":  "net470-v3",
+                                                              "ownerReferences":  [
+                                                                                      {
+                                                                                          "apiVersion":  "v1",
+                                                                                          "blockOwnerDeletion":  true,
+                                                                                          "controller":  true,
+                                                                                          "kind":  "Service",
+                                                                                          "name":  "ingestion",
+                                                                                          "uid":  "5c7244b3-d134-425b-b329-5c7299a3c42b"
+                                                                                      }
+                                                                                  ],
+                                                              "resourceVersion":  "1148503",
+                                                              "uid":  "8c952c95-57d6-4257-a587-1cc07dfaef24"
+                                                          },
+                                             "ports":  [
+                                                           {
+                                                               "name":  "http",
+                                                               "port":  8000,
+                                                               "protocol":  "TCP"
+                                                           }
+                                                       ]
+                                         },
+                                         {
+                                             "addressType":  "IPv4",
+                                             "apiVersion":  "discovery.k8s.io/v1",
+                                             "endpoints":  [
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.7"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "processing-cbccfd589-jm9kv",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "e650a7d8-f541-4e70-9571-8e2e12ea6a9a"
+                                                                                 }
+                                                               }
+                                                           ],
+                                             "kind":  "EndpointSlice",
+                                             "metadata":  {
+                                                              "annotations":  {
+                                                                                  "endpoints.kubernetes.io/last-change-trigger-time":  "2026-11-17T09:14:43Z"
+                                                                              },
+                                                              "creationTimestamp":  "2026-10-04T05:36:36Z",
+                                                              "generateName":  "processing-",
+                                                              "generation":  3702,
+                                                              "labels":  {
+                                                                             "app.kubernetes.io/name":  "processing",
+                                                                             "app.kubernetes.io/part-of":  "net470-v3",
+                                                                             "endpointslice.kubernetes.io/managed-by":  "endpointslice-controller.k8s.io",
+                                                                             "kubernetes.io/service-name":  "processing"
+                                                                         },
+                                                              "name":  "processing-qjt2s",
+                                                              "namespace":  "net470-v3",
+                                                              "ownerReferences":  [
+                                                                                      {
+                                                                                          "apiVersion":  "v1",
+                                                                                          "blockOwnerDeletion":  true,
+                                                                                          "controller":  true,
+                                                                                          "kind":  "Service",
+                                                                                          "name":  "processing",
+                                                                                          "uid":  "d277f933-b7fa-4d5c-ab07-327929474694"
+                                                                                      }
+                                                                                  ],
+                                                              "resourceVersion":  "1148508",
+                                                              "uid":  "2578c62f-bf31-4e77-b1f1-02d17ae26e81"
+                                                          },
+                                             "ports":  [
+                                                           {
+                                                               "name":  "http",
+                                                               "port":  8000,
+                                                               "protocol":  "TCP"
+                                                           }
+                                                       ]
+                                         },
+                                         {
+                                             "addressType":  "IPv4",
+                                             "apiVersion":  "discovery.k8s.io/v1",
+                                             "endpoints":  [
+                                                               {
+                                                                   "addresses":  [
+                                                                                     "10.244.0.3"
+                                                                                 ],
+                                                                   "conditions":  {
+                                                                                      "ready":  true,
+                                                                                      "serving":  true,
+                                                                                      "terminating":  false
+                                                                                  },
+                                                                   "nodeName":  "net470-v3",
+                                                                   "targetRef":  {
+                                                                                     "kind":  "Pod",
+                                                                                     "name":  "results-6cd5877d57-fn88n",
+                                                                                     "namespace":  "net470-v3",
+                                                                                     "uid":  "1a19534b-2564-4482-ad0b-2771757a4ff4"
+                                                                                 }
+                                                               }
+                                                           ],
+                                             "kind":  "EndpointSlice",
+                                             "metadata":  {
+                                                              "annotations":  {
+                                                                                  "endpoints.kubernetes.io/last-change-trigger-time":  "2026-11-17T09:14:43Z"
+                                                                              },
+                                                              "creationTimestamp":  "2026-10-04T05:36:36Z",
+                                                              "generateName":  "results-",
+                                                              "generation":  22,
+                                                              "labels":  {
+                                                                             "app.kubernetes.io/name":  "results",
+                                                                             "app.kubernetes.io/part-of":  "net470-v3",
+                                                                             "endpointslice.kubernetes.io/managed-by":  "endpointslice-controller.k8s.io",
+                                                                             "kubernetes.io/service-name":  "results"
+                                                                         },
+                                                              "name":  "results-2mzph",
+                                                              "namespace":  "net470-v3",
+                                                              "ownerReferences":  [
+                                                                                      {
+                                                                                          "apiVersion":  "v1",
+                                                                                          "blockOwnerDeletion":  true,
+                                                                                          "controller":  true,
+                                                                                          "kind":  "Service",
+                                                                                          "name":  "results",
+                                                                                          "uid":  "3ab08e4d-63f7-4e8d-baf0-8414ff5b22a2"
+                                                                                      }
+                                                                                  ],
+                                                              "resourceVersion":  "1148483",
+                                                              "uid":  "673683cc-0ac2-4823-b151-988d9f5e7868"
+                                                          },
+                                             "ports":  [
+                                                           {
+                                                               "name":  "http",
+                                                               "port":  8000,
+                                                               "protocol":  "TCP"
+                                                           }
+                                                       ]
+                                         }
+                                     ],
+                           "kind":  "List",
+                           "metadata":  {
+                                            "resourceVersion":  ""
+                                        }
+                       }
+}

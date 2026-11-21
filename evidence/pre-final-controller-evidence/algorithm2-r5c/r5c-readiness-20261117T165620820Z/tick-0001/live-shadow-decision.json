@@ -1,0 +1,28 @@
+{
+  "asof_utc": "2026-11-17T16:56:21.645910Z",
+  "authorized_live": false,
+  "blocking_or_context_reasons": [
+    "NO_TWO_COMPLETE_VIOLATING_WINDOWS",
+    "T0_ARRIVAL_NOT_PROVEN",
+    "NOT_ACTIONABLE_A1_STAGE",
+    "MATCHED_PILOT_ESTIMATE_MISSING",
+    "MEMORY_UTILIZATION_MISSING"
+  ],
+  "decision_engine": null,
+  "kubernetes_mutations": 0,
+  "latest_window_end_utc": "2026-11-17T11:05:32.321965Z",
+  "limitations": [
+    "Input provenance must be independently audited",
+    "No Kubernetes writes, action application or rollback",
+    "A1 recommendation is not evidence of effectiveness"
+  ],
+  "mode": "SHADOW_ONLY",
+  "qualified_breach": false,
+  "qualifying_complete_violation_streak": 0,
+  "recommendation": "A0",
+  "schema": "RBAAC-V1-SHADOW-DECISION-R01",
+  "slo_windows_available": 12,
+  "stage": null,
+  "stage_quality": "T0_ARRIVAL_NOT_PROVEN",
+  "target_min_replicas": null
+}

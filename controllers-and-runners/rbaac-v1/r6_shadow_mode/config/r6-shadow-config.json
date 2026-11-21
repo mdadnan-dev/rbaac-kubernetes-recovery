@@ -1,0 +1,22 @@
+{
+  "schema": "RBAAC-V1-R6-SHADOW-CONFIG-R01",
+  "slo_threshold_ms": 123.472,
+  "max_window_age_seconds": 45.0,
+  "min_complete_violation_streak": 2,
+  "diagnosis_threshold_eta": 0.2,
+  "utility_alpha": 0.5,
+  "utility_threshold_zeta": 0.05,
+  "cooldown_seconds": 60.0,
+  "minimum_matched_pairs": 1,
+  "actionable_stages": {
+    "T1_T2": ["A1"]
+  },
+  "actions": {
+    "A1": {
+      "name": "BOUNDED_HPA_FLOOR_PLUS_ONE",
+      "maximum_floor_increment": 1,
+      "requires_ready_endpoint": true,
+      "requires_no_pending_pods": true
+    }
+  }
+}

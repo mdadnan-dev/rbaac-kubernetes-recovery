@@ -1,0 +1,11 @@
+{
+  "schema": "NET470-RBAAC-PROFESSOR-METRICS-R01",
+  "slo_threshold_ms": 123.472,
+  "window_seconds": 15.0,
+  "episodes": 18,
+  "episodes_with_normalized_violation_area": 16,
+  "decision_correct": 16,
+  "decision_total": 18,
+  "diagnosis_accuracy_status": "NOT_ESTIMABLE_FROM_CURRENT_SCHEMA",
+  "warning": "Decision correctness and bottleneck-diagnosis accuracy are distinct metrics."
+}

@@ -1,0 +1,29 @@
+{
+  "TB_semantics_confirmed": false,
+  "breach_confirmed_replay": true,
+  "calibration_source": "NET470-PART2-STAGE-BUDGETS-V1",
+  "calibration_t7_t8_n": 9,
+  "calibration_treatment": "C2",
+  "first_noncompliant_window_start_utc": "2026-11-08T13:17:59.511933Z",
+  "frozen_policy": {
+    "breach_windows": 2,
+    "horizon_seconds": 300.0,
+    "recovery_windows": 8,
+    "slo_p95_ms": 123.472,
+    "window_seconds": 15.0
+  },
+  "limitations": [
+    "This is retrospective event-time replay. Event occurrence is not collector availability; online stage diagnosis is NOT validated.",
+    "T1 may be interval censored; coincident boundaries are not proof of zero HPA delay.",
+    "No pilot-calibrated action benefit, action-specific CPU/memory increment, queue evidence or full guarded Kubernetes action.",
+    "Do not interpret this historical replay as a controlled injected-bottleneck experiment.",
+    "Recorded TB/TR definitions and replay confirmation boundaries require source-logic reconciliation."
+  ],
+  "recorded_TB_utc": "2026-11-08T13:18:29.511933Z",
+  "recorded_TR_utc": "2026-11-08T13:22:39.452732Z",
+  "recorded_breach": true,
+  "recovery_confirmed_replay": true,
+  "replay_second_bad_window_end_utc": "2026-11-08T13:18:29.511933Z",
+  "schema": "RBAAC-V1-HISTORICAL-REPLAY-R01",
+  "windows": 34
+}

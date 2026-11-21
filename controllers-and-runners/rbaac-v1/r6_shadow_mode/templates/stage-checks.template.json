@@ -1,0 +1,6 @@
+{
+  "T1_T2": {
+    "fresh_metrics_observation": false,
+    "hpa_decision_pending": false
+  }
+}

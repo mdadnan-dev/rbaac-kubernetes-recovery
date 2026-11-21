@@ -1,0 +1,633 @@
+# Frozen matched S2 experiment: delayed T3-T6 pod provisioning.
+[CmdletBinding()]
+param(
+    [string]$RepoRoot = (Join-Path $env:USERPROFILE 'Documents\slo-aware-kubernetes-recovery'),
+    [string]$Endpoint = 'http://127.0.0.1:18001/api/v1/namespaces/net470-v3/services/http:ingestion:8000/proxy',
+    [ValidateSet('C2','RBAAC')][string]$Arm = 'RBAAC',
+    [ValidateRange(10,60)][double]$T3T6BudgetSeconds = 20,
+    [ValidateRange(25,120)][int]$InjectedStartupDelaySeconds = 30,
+    [switch]$DryRun
+)
+$ErrorActionPreference='Stop'
+$repo=[IO.Path]::GetFullPath($RepoRoot)
+$rbaac=Join-Path $repo 'controllers-and-runners\rbaac-v1'
+$python=Join-Path $rbaac '.venv\Scripts\python.exe'
+$client=Join-Path $rbaac 'recovered-client\guide8\g8_streaming_workload_client_v2.py'
+$g7=Join-Path $rbaac 'recovered-client\guide7\Invoke-G7-ServiceProxyWorkloadClient-v1.py'
+$stageRecorder=Join-Path $rbaac 'r6_shadow_mode\Record-RBAAC-Stage-Event.ps1'
+$stageWatcher=Join-Path $PSScriptRoot 'online_t2t8_watcher.py'
+$stageAudit=Join-Path $PSScriptRoot 'audit_stage_capture.py'
+$outcomeReconciler=Join-Path $PSScriptRoot 'reconcile_episode_outcome_aware.py'
+if (-not (Test-Path -LiteralPath $python)) { throw 'VENV_PYTHON_MISSING' }
+if (-not (Test-Path -LiteralPath $client)) { throw 'GUIDE8_MISSING' }
+if (-not (Test-Path -LiteralPath $g7)) { throw 'GUIDE7_MISSING' }
+if (-not (Test-Path -LiteralPath $stageRecorder)) { throw 'R6_STAGE_RECORDER_MISSING' }
+if (-not (Test-Path -LiteralPath $stageWatcher)) { throw 'ONLINE_T2T8_WATCHER_MISSING' }
+if (-not (Test-Path -LiteralPath $stageAudit)) { throw 'ONLINE_T0T8_AUDIT_MISSING' }
+if (-not (Test-Path -LiteralPath $outcomeReconciler)) { throw 'OUTCOME_AWARE_RECONCILER_MISSING' }
+$h7='750F1935B1D60821ED5E42A976A6152CD40AFA31423EF1A1D1FDE795167B08D7'
+$h8='BFD520CD0B9EF83D97AA9FDB72FFBF45CA6B688FAD53AF2BDC8DFF0BD888CB15'
+if ((Get-FileHash -LiteralPath $g7 -Algorithm SHA256).Hash -ne $h7) { throw 'GUIDE7_HASH_MISMATCH' }
+if ((Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash -ne $h8) { throw 'GUIDE8_HASH_MISMATCH' }
+if ((kubectl config current-context).Trim() -ne 'net470-v3') { throw 'INCORRECT_KUBERNETES_CONTEXT' }
+$patchHelp=(kubectl patch --help | Out-String)
+if ($LASTEXITCODE -ne 0 -or $patchHelp -notmatch '--patch-file') {throw 'KUBECTL_PATCH_FILE_NOT_SUPPORTED'}
+$health=Invoke-RestMethod -Uri "$Endpoint/health/ready" -TimeoutSec 15
+if ($health.status -ne 'ready') { throw 'INGESTION_NOT_READY' }
+$hpa=kubectl --context net470-v3 -n net470-v3 get hpa processing-hpa -o json | ConvertFrom-Json
+if ([int]$hpa.spec.minReplicas -ne 1 -or [int]$hpa.spec.maxReplicas -ne 5) {throw 'HPA_REPLICA_LIMITS_CHANGED'}
+if ([int]$hpa.status.currentReplicas -ne 1) { throw 'HPA_NOT_AT_ONE_REPLICA_BASELINE' }
+if ([int]$hpa.status.desiredReplicas -ne 1) { throw 'HPA_DESIRED_NOT_AT_ONE_REPLICA_BASELINE' }
+$cpu=@($hpa.spec.metrics | Where-Object { $_.type -eq 'Resource' -and $_.resource.name -eq 'cpu' })
+if ($cpu.Count -ne 1 -or [int]$cpu[0].resource.target.averageUtilization -ne 55) {throw 'HPA_CPU_TARGET_CHANGED'}
+$deployment=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+$processingContainer=@($deployment.spec.template.spec.containers | Select-Object -First 1)
+if ($processingContainer.Count -ne 1 -or [string]::IsNullOrWhiteSpace([string]$processingContainer[0].image)) {
+    throw 'PROCESSING_IMAGE_NOT_FOUND'
+}
+$processingImage=[string]$processingContainer[0].image
+$delayContainerName='rbaac-s2-provisioning-delay'
+$annotationKey='rbaac.net470/scenario'
+$existingInitContainers=@(
+    $deployment.spec.template.spec.initContainers |
+    Where-Object {$null -ne $_}
+)
+if (@($existingInitContainers | Where-Object {$_.name -eq $delayContainerName}).Count -gt 0) {
+    throw 'S2_DELAY_INIT_CONTAINER_ALREADY_PRESENT'
+}
+$originalAnnotations=$deployment.spec.template.metadata.annotations
+$originalScenarioAnnotationPresent=(
+    $null -ne $originalAnnotations -and
+    @($originalAnnotations.PSObject.Properties.Name) -contains $annotationKey
+)
+if ($originalScenarioAnnotationPresent) {throw 'S2_SCENARIO_ANNOTATION_ALREADY_PRESENT'}
+$originalInitContainersJson=ConvertTo-Json -InputObject @($existingInitContainers) -Depth 20 -Compress
+$env:PYTHONPATH="$rbaac;$(Join-Path $repo 'application')"
+& $python -c 'from telemetry.run_recorders import WorkloadPhaseRecorder,RequestResultRecorder'
+if ($LASTEXITCODE -ne 0) { throw 'PROJECT_TELEMETRY_IMPORT_FAILED' }
+$phases=@(
+    @{name='high-challenge'; rate=20; duration=300; sequence=2},
+    @{name='low-recovery'; rate=5; duration=300; sequence=3},
+    @{name='post-observation'; rate=5; duration=30; sequence=4}
+)
+$preflightRoot=Join-Path ([IO.Path]::GetTempPath()) ("rbaac-r07-"+[guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $preflightRoot -ErrorAction Stop | Out-Null
+$savedErrorActionPreference=$ErrorActionPreference
+$ErrorActionPreference='Continue'
+try {
+    $utf8NoBom=New-Object Text.UTF8Encoding($false)
+    $delayContainer=[ordered]@{
+        name=$delayContainerName
+        image=$processingImage
+        imagePullPolicy='IfNotPresent'
+        command=@('python','-c',"import time; time.sleep($InjectedStartupDelaySeconds)")
+        securityContext=[ordered]@{
+            allowPrivilegeEscalation=$false
+            capabilities=@{drop=@('ALL')}
+        }
+    }
+    $injectedInitContainers=@($existingInitContainers)+@($delayContainer)
+    $preflightInjection=@{
+        spec=@{template=@{
+            metadata=@{annotations=@{$annotationKey='s2-t3t6-delay-r07'}}
+            spec=@{initContainers=$injectedInitContainers}
+        }}
+    } | ConvertTo-Json -Depth 20 -Compress
+    $preflightInjectionFile=Join-Path $preflightRoot 'injection.json'
+    [IO.File]::WriteAllText($preflightInjectionFile,$preflightInjection,$utf8NoBom)
+    $preflightOutput=kubectl --context net470-v3 -n net470-v3 patch deployment processing `
+        --type merge --patch-file $preflightInjectionFile --dry-run=server -o name 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {throw "INJECTION_PATCH_PREFLIGHT_FAILED: $preflightOutput"}
+
+    $preflightRestore=@{
+        spec=@{template=@{
+            metadata=@{annotations=@{$annotationKey=$null}}
+            spec=@{initContainers=$(if ($existingInitContainers.Count -gt 0) {$existingInitContainers} else {$null})}
+        }}
+    } | ConvertTo-Json -Depth 20 -Compress
+    $preflightRestoreFile=Join-Path $preflightRoot 'restore.json'
+    [IO.File]::WriteAllText($preflightRestoreFile,$preflightRestore,$utf8NoBom)
+    $preflightOutput=kubectl --context net470-v3 -n net470-v3 patch deployment processing `
+        --type merge --patch-file $preflightRestoreFile --dry-run=server -o name 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {throw "RESTORE_PATCH_PREFLIGHT_FAILED: $preflightOutput"}
+} finally {
+    $ErrorActionPreference=$savedErrorActionPreference
+    Remove-Item -LiteralPath $preflightRoot -Recurse -Force -ErrorAction SilentlyContinue
+}
+Write-Host 'KUBERNETES_PATCH_PREFLIGHT=PASS MUTATIONS=0'
+if ($DryRun) {
+    Write-Host "DRY_RUN=PASS; CONTRACT=RBAAC_S2_T3T6_DELAY_R07C; ARM=$Arm; INJECTED_POD_STARTUP_DELAY_SECONDS=$InjectedStartupDelaySeconds; T3_T6_BUDGET_SECONDS=$T3T6BudgetSeconds; EXPECTED_RBAAC_DECISION=NO_ACTION_PROVISIONING_DELAY_NOT_SHORTENABLE_ON_ACTIVE_POD; OUTCOME_AWARE_RECONCILIATION=ENABLED; ORIGINAL_DEPLOYMENT_TEMPLATE=SNAPSHOT_AND_RESTORE; CANONICAL_T0_T8_WATCHER=ENABLED; NO_WORKLOAD_LAUNCHED; NO_EXPERIMENT_FILES_WRITTEN"
+    $phases | Format-Table
+    return
+}
+$stamp=(Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssfffZ')
+$episodeId="S2-T3T6-$Arm-MATCHED-$stamp"
+$root=Join-Path $repo "data\rbaac-v1\s2-t3t6-$($Arm.ToLower())-$stamp"
+if (Test-Path -LiteralPath $root) { throw 'RUN_DIRECTORY_EXISTS' }
+New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
+$stageEvents=Join-Path $root 'canonical-stage-events.jsonl'
+$rawCapture=Join-Path $PSScriptRoot 'Capture-T2T8-Raw.ps1'
+if (-not (Test-Path -LiteralPath $rawCapture)) {throw 'RAW_CAPTURE_SCRIPT_MISSING'}
+$rawDir=Join-Path $root 'k8s-raw'
+$actionRecord=Join-Path $root 'rbaac-action-record.json'
+$outcomeRecord=Join-Path $root 'workload-outcomes.json'
+$watcherStatus=Join-Path $root 'online-t0t8-watcher-status.json'
+$watcherStdout=Join-Path $root 'online-t0t8-watcher.stdout.txt'
+$watcherStderr=Join-Path $root 'online-t0t8-watcher.stderr.txt'
+$auditOutput=Join-Path $root 'online-t0t8-audit.json'
+$rawJob=$null
+$watcherProcess=$null
+$monitors=@();$phaseOutcomes=@();$failure=$null
+$scenarioInjected=$false;$restorationComplete=$false
+try {
+    $scenarioPatchBody=$preflightInjection
+    $scenarioPatchFile=Join-Path $root 's2-injection-patch.json'
+    $utf8NoBom=New-Object Text.UTF8Encoding($false)
+    [IO.File]::WriteAllText($scenarioPatchFile,$scenarioPatchBody,$utf8NoBom)
+    $savedNativeErrorPreference=$ErrorActionPreference
+    $ErrorActionPreference='Continue'
+    try {
+        $scenarioPatchOutput=kubectl --context net470-v3 -n net470-v3 patch deployment processing `
+            --type merge --patch-file $scenarioPatchFile 2>&1 | Out-String
+        $scenarioPatchExitCode=$LASTEXITCODE
+    } finally {
+        $ErrorActionPreference=$savedNativeErrorPreference
+    }
+    if ($scenarioPatchExitCode -ne 0) {throw "S2_DELAY_INJECTION_FAILED: $scenarioPatchOutput"}
+    $scenarioInjected=$true
+    $rolloutOutput=kubectl --context net470-v3 -n net470-v3 rollout status deployment/processing --timeout=180s 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {throw "S2_DELAY_ROLLOUT_FAILED: $rolloutOutput"}
+    $injectedDeployment=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+    $injectedDelay=@($injectedDeployment.spec.template.spec.initContainers | Where-Object {$_.name -eq $delayContainerName})
+    if ($injectedDelay.Count -ne 1) {throw 'S2_DELAY_INJECTION_NOT_VERIFIED'}
+    $baselineDeadline=(Get-Date).AddSeconds(300)
+    do {
+        $baselineHpa=kubectl --context net470-v3 -n net470-v3 get hpa processing-hpa -o json | ConvertFrom-Json
+        $baselineDeployment=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+        $baselineReady=(
+            [int]$baselineHpa.status.currentReplicas -eq 1 -and
+            [int]$baselineHpa.status.desiredReplicas -eq 1 -and
+            [int]$baselineDeployment.status.readyReplicas -eq 1
+        )
+        if (-not $baselineReady) {Start-Sleep -Seconds 2}
+    } while (-not $baselineReady -and (Get-Date) -lt $baselineDeadline)
+    if (-not $baselineReady) {throw 'S2_BASELINE_NOT_REESTABLISHED_AFTER_INJECTION'}
+    Write-Host "S2_DELAY_INJECTED=TRUE POD_STARTUP_DELAY_SECONDS=$InjectedStartupDelaySeconds BASELINE_READY=TRUE"
+    $rawJob=Start-Job -ScriptBlock {param($scriptPath,$outPath) & $scriptPath -OutputDirectory $outPath} -ArgumentList $rawCapture,$rawDir
+    $ready=Join-Path $rawDir 'ready.txt'
+    $waitUntil=(Get-Date).AddSeconds(30)
+    while (-not (Test-Path -LiteralPath $ready) -and (Get-Date) -lt $waitUntil) {
+        if ($rawJob.State -eq 'Failed') {Receive-Job $rawJob; throw 'RAW_CAPTURE_JOB_FAILED'}
+        Start-Sleep -Milliseconds 250
+    }
+    if (-not (Test-Path -LiteralPath $ready)) {throw 'RAW_CAPTURE_NOT_READY'}
+    foreach ($phase in $phases) {
+        $name=$phase.name
+        $phaseRoot=Join-Path $root "phases\$name"
+        $logs=Join-Path $phaseRoot 'logs'
+        $workload=Join-Path $phaseRoot 'workload'
+        $telemetry=Join-Path $phaseRoot 'telemetry\canonical'
+        $observation=Join-Path $phaseRoot 'observation'
+        New-Item -ItemType Directory -Path $logs,$workload,$telemetry -Force | Out-Null
+        $runId="V3-K-RBAAC-OBS-$stamp-$($phase.sequence)"
+        $runDir=Join-Path $telemetry $runId
+        $stream=Join-Path $runDir 'live_request_results.jsonl'
+        $phaseFile=Join-Path $runDir 'workload_phase.jsonl'
+        $mArgs=@('-m','rbaac_v1.live_episode_v2','--stream',$stream,'--phase-file',$phaseFile,
+            '--run-id',$runId,'--phase',$name,'--rate-rps',[string]$phase.rate,
+            '--duration-seconds',[string]$phase.duration,'--drain-seconds','90',
+            '--output',$observation,'--context','net470-v3','--namespace','net470-v3')
+        $lArgs=@($client,'--url',$Endpoint,'--run-id',$runId,'--episode-id',$episodeId,
+            '--phase-id',$name,'--phase-sequence',[string]$phase.sequence,
+            '--rate-rps',[string]$phase.rate,'--duration-seconds',[string]$phase.duration,
+            '--concurrency','64','--work-units','50000','--timeout-seconds','30',
+            '--out',(Join-Path $workload "$name.csv"),'--telemetry-root',$telemetry,
+            '--dataset-class','RBAAC-V1-DEV','--source-version',"RBAAC-S2-T3T6-$Arm-R07C",
+            '--workload-writer-instance-id',"rbaac-workload-$($phase.sequence)",
+            '--result-writer-instance-id',"rbaac-results-$($phase.sequence)")
+        Write-Host "STARTING_PHASE=$name RUN_ID=$runId"
+        $monitor=Start-Process -FilePath $python -ArgumentList $mArgs -WorkingDirectory $rbaac `
+            -RedirectStandardOutput (Join-Path $logs 'monitor.stdout.txt') `
+            -RedirectStandardError (Join-Path $logs 'monitor.stderr.txt') -PassThru
+        $monitors+=@{process=$monitor;name=$name;phaseRoot=$phaseRoot;runId=$runId;rate=$phase.rate;duration=$phase.duration}
+        $load=Start-Process -FilePath $python -ArgumentList $lArgs -WorkingDirectory $rbaac `
+            -RedirectStandardOutput (Join-Path $logs 'workload.stdout.txt') `
+            -RedirectStandardError (Join-Path $logs 'workload.stderr.txt') -PassThru
+        if ($name -eq 'high-challenge') {
+            $phaseDeadline=(Get-Date).AddSeconds(15)
+            $phaseRows=@()
+            while ((Get-Date) -lt $phaseDeadline -and $phaseRows.Count -eq 0) {
+                if (Test-Path -LiteralPath $phaseFile) {
+                    try {
+                        $phaseRows=@(
+                            Get-Content -LiteralPath $phaseFile -ErrorAction Stop |
+                            Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
+                            ForEach-Object { $_ | ConvertFrom-Json } |
+                            Where-Object {
+                                $_.phase_id -eq 'high-challenge' -and
+                                [int]$_.sequence -eq 2 -and
+                                $_.run_id -eq $runId
+                            }
+                        )
+                    } catch {
+                        $phaseRows=@()
+                    }
+                }
+                if ($phaseRows.Count -eq 0) {
+                    Start-Sleep -Milliseconds 100
+                }
+            }
+            if ($phaseRows.Count -ne 1) {
+                throw "HIGH_CHALLENGE_PHASE_RECORD_NOT_UNIQUE: $($phaseRows.Count)"
+            }
+            $phaseRecord=$phaseRows[0]
+            $phaseHash=(Get-FileHash -LiteralPath $phaseFile -Algorithm SHA256).Hash
+            $nativeEventId="$($phaseRecord.run_id):phase-start:$($phaseRecord.actual_start_utc)"
+            $sourceIdentity="$($phaseRecord.run_id)|$($phaseRecord.writer_instance_id)|sha256=$phaseHash"
+            & $stageRecorder `
+                -EventsFile $stageEvents `
+                -EpisodeId $episodeId `
+                -Boundary 'T0' `
+                -OccurredAtUTC $phaseRecord.actual_start_utc `
+                -SourceType 'WORKLOAD_RUNNER_PHASE_TRANSITION' `
+                -SourceIdentity $sourceIdentity `
+                -NativeEventId $nativeEventId `
+                -Attest `
+                -Attestation 'Canonical high-challenge workload phase record; exact actual_start_utc; source file SHA256 verified at capture.' `
+                -PythonCommand $python
+            if ($LASTEXITCODE -ne 0) {
+                throw 'R6_T0_RECORDING_FAILED'
+            }
+            Write-Host "R6_T0_RECORDED=$($phaseRecord.actual_start_utc) RUN_ID=$runId"
+            $sloFile=Join-Path $observation 'online-slo.jsonl'
+            $metricDeadline=(Get-Date).AddSeconds(45)
+            $metricRows=@()
+            while ((Get-Date) -lt $metricDeadline -and $metricRows.Count -eq 0) {
+                if (Test-Path -LiteralPath $sloFile) {
+                    $metricRows=@(
+                        Get-Content -LiteralPath $sloFile -ErrorAction SilentlyContinue |
+                        ForEach-Object {
+                            $rawLine=[string]$_
+                            if (-not [string]::IsNullOrWhiteSpace($rawLine)) {
+                                try {
+                                    $parsed=$rawLine | ConvertFrom-Json
+                                    if ($parsed.phase_id -eq 'high-challenge' -and
+                                        $parsed.complete_asof -eq $true -and
+                                        $null -ne $parsed.p95_ms) {
+                                        [PSCustomObject]@{
+                                            Raw=$rawLine
+                                            Parsed=$parsed
+                                        }
+                                    }
+                                } catch {
+                                }
+                            }
+                        }
+                    )
+                }
+                if ($metricRows.Count -eq 0) {
+                    Start-Sleep -Milliseconds 100
+                }
+            }
+            if ($metricRows.Count -eq 0) {
+                throw 'R6_T1_COMPLETE_SLO_OBSERVATION_NOT_FOUND'
+            }
+            $metricRow=$metricRows |
+                Sort-Object { [int]$_.Parsed.window_index_in_phase } |
+                Select-Object -First 1
+            $metric=$metricRow.Parsed
+            if ([string]$metric.window_start_utc -ne
+                [string]$phaseRecord.actual_start_utc) {
+                throw 'R6_T1_WINDOW_START_DOES_NOT_MATCH_T0'
+            }
+            $sha256=[Security.Cryptography.SHA256]::Create()
+            try {
+                $metricHashBytes=$sha256.ComputeHash(
+                    [Text.Encoding]::UTF8.GetBytes($metricRow.Raw)
+                )
+                $metricHash=-join(
+                    $metricHashBytes |
+                    ForEach-Object { $_.ToString('x2') }
+                )
+            } finally {
+                $sha256.Dispose()
+            }
+            $metricNativeId="$($runId):slo-observation:$($metric.window_index_in_phase):$($metric.observed_at_utc)"
+            $metricSource="$runId|$($metric.schema)|window=$($metric.window_index_in_phase)|raw-sha256=$metricHash"
+            & $stageRecorder `
+                -EventsFile $stageEvents `
+                -EpisodeId $episodeId `
+                -Boundary 'T1' `
+                -OccurredAtUTC $metric.observed_at_utc `
+                -SourceType 'SLO_MONITOR_METRIC_OBSERVATION' `
+                -SourceIdentity $metricSource `
+                -NativeEventId $metricNativeId `
+                -Attest `
+                -Attestation 'First complete high-challenge SLO metric observation; raw JSONL record SHA256 verified; window start matched canonical T0.' `
+                -PythonCommand $python
+            if ($LASTEXITCODE -ne 0) {
+                throw 'R6_T1_RECORDING_FAILED'
+            }
+            Write-Host "R6_T1_RECORDED=$($metric.observed_at_utc) WINDOW=$($metric.window_index_in_phase) P95_MS=$($metric.p95_ms)"
+            $watcherArgs=@(
+                $stageWatcher,
+                '--episode-root',$root,
+                '--events-file',$stageEvents,
+                '--episode-id',$episodeId,
+                '--context','net470-v3',
+                '--namespace','net470-v3',
+                '--poll-seconds','1',
+                '--max-seconds','330',
+                '--status-output',$watcherStatus
+            )
+            $watcherProcess=Start-Process -FilePath $python `
+                -ArgumentList $watcherArgs `
+                -WorkingDirectory $PSScriptRoot `
+                -RedirectStandardOutput $watcherStdout `
+                -RedirectStandardError $watcherStderr `
+                -PassThru
+            $watcherHandle=$watcherProcess.Handle
+            Write-Host "ONLINE_T2T8_WATCHER_STARTED=TRUE PID=$($watcherProcess.Id) MAX_SECONDS=330"
+        }
+        if ($name -eq 'high-challenge') {
+            while (-not $load.HasExited -and -not (Test-Path -LiteralPath $actionRecord)) {
+                $stageRows=@(
+                    Get-Content -LiteralPath $stageEvents -ErrorAction SilentlyContinue |
+                    ForEach-Object {try {$_ | ConvertFrom-Json} catch {$null}} |
+                    Where-Object {$null -ne $_}
+                )
+                $t3Row=$stageRows | Where-Object {$_.boundary -eq 'T3'} | Select-Object -First 1
+                $t6Observed=@($stageRows | Where-Object {$_.boundary -eq 'T6'}).Count -gt 0
+                $confirmedBreach=$false
+                if (Test-Path -LiteralPath $sloFile) {
+                    $confirmedBreach=@(
+                        Get-Content -LiteralPath $sloFile -ErrorAction SilentlyContinue |
+                        ForEach-Object {try {$_ | ConvertFrom-Json} catch {$null}} |
+                        Where-Object {
+                            $null -ne $_ -and $_.phase_id -eq 'high-challenge' -and
+                            $_.complete_asof -eq $true -and $_.breach_confirmed_in_phase -eq $true
+                        }
+                    ).Count -gt 0
+                }
+                $now=(Get-Date).ToUniversalTime()
+                $decisionReady=$false
+                $budgetDeadline=$null
+                if ($null -ne $t3Row) {
+                    $t3Occurred=[DateTimeOffset]::Parse([string]$t3Row.occurred_at_utc).UtcDateTime
+                    $budgetDeadline=$t3Occurred.AddSeconds($T3T6BudgetSeconds)
+                    $decisionReady=($t6Observed -or $now -ge $budgetDeadline)
+                }
+                if ($decisionReady) {
+                    $hpaNow=kubectl --context net470-v3 -n net470-v3 get hpa processing-hpa -o json | ConvertFrom-Json
+                    $eligibleAt=$now.ToString('o')
+                    if ($t6Observed) {
+                        $decision='MANIPULATION_NOT_ESTABLISHED_T6_WITHIN_BUDGET'
+                    } elseif ($Arm -eq 'RBAAC') {
+                        $decision='NO_ACTION_PROVISIONING_DELAY_NOT_SHORTENABLE_ON_ACTIVE_POD'
+                    } else {
+                        $decision='BASELINE_NO_CONTROLLER_MUTATION'
+                    }
+                    [ordered]@{
+                        schema='NET470-RBAAC-S2-T3T6-DECISION-R01'
+                        qualification='FROZEN_MATCHED_SCENARIO_ACTION_RECORD'
+                        episode_id=$episodeId
+                        scenario='S2_T3_T6_POD_PROVISIONING_DELAY'
+                        arm=$Arm
+                        decision=$decision
+                        t3_t6_budget_seconds=$T3T6BudgetSeconds
+                        injected_startup_delay_seconds=$InjectedStartupDelaySeconds
+                        t3_observed=$true
+                        t6_observed_before_decision=$t6Observed
+                        confirmed_online_breach=$confirmedBreach
+                        eligible_at_utc=$eligibleAt
+                        action_at_utc=$null
+                        pre_state=@{
+                            min_replicas=[int]$hpaNow.spec.minReplicas
+                            max_replicas=[int]$hpaNow.spec.maxReplicas
+                            current_replicas=[int]$hpaNow.status.currentReplicas
+                            desired_replicas=[int]$hpaNow.status.desiredReplicas
+                        }
+                        action=@{
+                            type='NO_KUBERNETES_MUTATION'
+                            rationale='Additional replicas cannot shorten the injected startup delay of the already-created active pod.'
+                        }
+                        restoration_required=$false
+                        kubernetes_mutations_by_rbaac=0
+                    } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $actionRecord -Encoding UTF8
+                    Write-Host "RBAAC_S2_DECISION=$decision ARM=$Arm T3_T6_BUDGET_SECONDS=$T3T6BudgetSeconds"
+                }
+                if (-not (Test-Path -LiteralPath $actionRecord)) {Start-Sleep -Seconds 1}
+                $load.Refresh()
+            }
+        }
+        $load.WaitForExit(); $load.Refresh()
+        if ($null -ne $load.ExitCode -and [int]$load.ExitCode -notin @(0,2)) {
+            $phaseError=Get-Content (Join-Path $logs 'workload.stderr.txt') -Raw -ErrorAction SilentlyContinue
+            throw "WORKLOAD_EXIT_NONZERO_${name}: $($load.ExitCode); $phaseError"
+        }
+        $stdErr=Get-Content (Join-Path $logs 'workload.stderr.txt') -Raw
+        if (-not [string]::IsNullOrWhiteSpace([string]$stdErr)) {throw "WORKLOAD_STDERR_${name}: $stdErr"}
+        $source=Get-Content (Join-Path $logs 'workload.stdout.txt') -Raw
+        if ([string]::IsNullOrWhiteSpace([string]$source)) { throw "WORKLOAD_STDOUT_EMPTY_$name" }
+        $result=$source.Trim() | ConvertFrom-Json
+        $expected=[int]($phase.rate*$phase.duration)
+        $accounted=[int]$result.completed+[int]$result.failed
+        if ([int]$result.scheduled -ne $expected -or $accounted -ne $expected) {
+            throw "WORKLOAD_OUTCOME_COVERAGE_FAILED_${name}: $source"
+        }
+        $completionRate=[math]::Round(([double]$result.completed/$expected),6)
+        $phaseOutcomes+=@([ordered]@{
+            phase=$name; scheduled=[int]$result.scheduled
+            successful=[int]$result.completed; failed=[int]$result.failed
+            completion_rate=$completionRate
+        })
+        $phaseOutcomes | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $outcomeRecord -Encoding UTF8
+        Write-Host "WORKLOAD_PHASE_RECORDED=$name SUCCESSFUL=$($result.completed) FAILED=$($result.failed) COMPLETION_RATE=$completionRate"
+        # Do not wait for monitor drain here: start the next workload phase promptly.
+    }
+    foreach ($m in $monitors) {
+        $m.process.WaitForExit();$m.process.Refresh()
+        if ($null -ne $m.process.ExitCode -and [int]$m.process.ExitCode -ne 0) {
+            $monitorErr=Get-Content (Join-Path $m.phaseRoot 'logs\monitor.stderr.txt') -Raw -ErrorAction SilentlyContinue
+            throw "MONITOR_EXIT_NONZERO_$($m.name): $($m.process.ExitCode); $monitorErr"
+        }
+        $sumPath=Join-Path $m.phaseRoot 'observation\summary.json'
+        if (-not (Test-Path -LiteralPath $sumPath)) {throw "MONITOR_SUMMARY_MISSING_$($m.name)"}
+        $sum=Get-Content $sumPath -Raw | ConvertFrom-Json
+        if ($sum.status -ne 'COMPLETE_FINAL_COVERAGE' -or $sum.request_records_first_seen -ne ($m.rate*$m.duration) -or @($sum.collector_errors).Count -ne 0) {
+            throw "MONITOR_FINAL_COVERAGE_FAILED_$($m.name): $(Get-Content $sumPath -Raw)"
+        }
+        Write-Host "MONITOR_PHASE_PASS=$($m.name) FIRST_SEEN=$($sum.request_records_first_seen)"
+    }
+    if ($null -eq $watcherProcess) {throw 'ONLINE_T2T8_WATCHER_NOT_STARTED'}
+    $watcherProcess.WaitForExit()
+    $watcherProcess.Refresh()
+    $watcherExitCode=$null
+    try {$watcherExitCode=$watcherProcess.ExitCode} catch {$watcherExitCode=$null}
+    if (-not (Test-Path -LiteralPath $watcherStatus)) {throw 'ONLINE_T2T8_WATCHER_STATUS_MISSING'}
+    $watcherResult=Get-Content -LiteralPath $watcherStatus -Raw | ConvertFrom-Json
+    if ($null -eq $watcherExitCode) {
+        Write-Warning 'WATCHER_EXIT_CODE_UNAVAILABLE_STATUS_EVIDENCE_USED'
+    }
+    $observedBoundaries=@($watcherResult.observed_boundaries)
+    $lastBoundary=$(if ($observedBoundaries.Count -gt 0) {$observedBoundaries[-1]} else {'NONE'})
+    Write-Host "ONLINE_T0_T8_COMPLETE=$($watcherResult.complete) LAST_BOUNDARY=$lastBoundary MISSING=$(@($watcherResult.missing_boundaries) -join ',')"
+    if (@($watcherResult.errors).Count -gt 0) {throw "ONLINE_T2T8_WATCHER_DIAGNOSTICS=$(@($watcherResult.errors) -join ' | ')"}
+    & $python $stageAudit --events-root $root --output $auditOutput
+    if ($LASTEXITCODE -ne 0) {throw 'ONLINE_T0T8_AUDIT_FAILED'}
+    if ($rawJob.State -eq 'Failed' -or @(Get-ChildItem -LiteralPath $rawDir -Directory -Filter 'sample-*').Count -lt 2) {
+        Receive-Job $rawJob -ErrorAction SilentlyContinue | Out-Host
+        throw 'RAW_CAPTURE_INCOMPLETE'
+    }
+    if (-not (Test-Path -LiteralPath $actionRecord)) {
+        [ordered]@{
+            schema='NET470-RBAAC-S2-T3T6-DECISION-R01'
+            qualification='FROZEN_MATCHED_SCENARIO_ACTION_RECORD'
+            episode_id=$episodeId
+            arm=$Arm
+            scenario='S2_T3_T6_POD_PROVISIONING_DELAY'
+            decision='GATE_NOT_REACHED_NO_MUTATION'
+            eligible_at_utc=$null
+            action_at_utc=$null
+            action=@{
+                type='NO_KUBERNETES_MUTATION'
+                rationale='T3-T6 diagnosis gate was not reached.'
+            }
+            restoration_required=$false
+            restoration_verified=$true
+            kubernetes_mutations_by_rbaac=0
+        } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $actionRecord -Encoding UTF8
+    }
+    $reconcile=Join-Path $root 'episode-final-reconciliation.json'
+    & $python $outcomeReconciler --root $root --output $reconcile
+    if ($LASTEXITCODE -ne 0) {throw 'EPISODE_RECONCILIATION_FAILED'}
+    $restoreFile=Join-Path $root 's2-restore-deployment-patch.json'
+    $utf8NoBom=New-Object Text.UTF8Encoding($false)
+    [IO.File]::WriteAllText($restoreFile,$preflightRestore,$utf8NoBom)
+    $restoreOutput=kubectl --context net470-v3 -n net470-v3 patch deployment processing `
+        --type merge --patch-file $restoreFile 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {throw "S2_RESTORE_FAILED: $restoreOutput"}
+    $restoreRollout=kubectl --context net470-v3 -n net470-v3 rollout status deployment/processing --timeout=180s 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {throw "S2_RESTORE_ROLLOUT_FAILED: $restoreRollout"}
+    $restoredDeployment=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+    $restoredInitContainers=@(
+        $restoredDeployment.spec.template.spec.initContainers |
+        Where-Object {$null -ne $_}
+    )
+    $restoredInitJson=ConvertTo-Json -InputObject @($restoredInitContainers) -Depth 20 -Compress
+    $restoredAnnotations=$restoredDeployment.spec.template.metadata.annotations
+    $scenarioAnnotationStillPresent=(
+        $null -ne $restoredAnnotations -and
+        @($restoredAnnotations.PSObject.Properties.Name) -contains $annotationKey
+    )
+    if ($restoredInitJson -ne $originalInitContainersJson -or $scenarioAnnotationStillPresent) {
+        throw 'S2_ORIGINAL_DEPLOYMENT_TEMPLATE_RESTORE_NOT_VERIFIED'
+    }
+    $restorationComplete=$true
+    $record=Get-Content -LiteralPath $actionRecord -Raw | ConvertFrom-Json
+    $record | Add-Member -NotePropertyName scenario_restored_at_utc `
+        -NotePropertyValue ((Get-Date).ToUniversalTime().ToString('o')) -Force
+    $record | Add-Member -NotePropertyName scenario_restoration_verified `
+        -NotePropertyValue $true -Force
+    $record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $actionRecord -Encoding UTF8
+    Write-Host 'S2_CONFIGURATION_RESTORED=TRUE DEPLOYMENT=processing'
+    Write-Host "RECOVERY_OBSERVATION=PASS RUN_DIRECTORY=$root"
+} catch {
+    $failure=$_.Exception.Message
+    try {
+        if ((Test-Path -LiteralPath $stageEvents) -and -not (Test-Path -LiteralPath $auditOutput)) {
+            & $python $stageAudit --events-root $root --output $auditOutput
+            if ($LASTEXITCODE -eq 0) {Write-Warning 'RECOVERED_STAGE_AUDIT_AFTER_RUN_FAILURE=TRUE'}
+        }
+    } catch {Write-Warning "RECOVERED_STAGE_AUDIT_FAILED=$($_.Exception.Message)"}
+    try {
+        $recoverReconcile=Join-Path $root 'episode-final-reconciliation.json'
+        $summaryCount=@(Get-ChildItem -LiteralPath (Join-Path $root 'phases') -Recurse -File -Filter 'summary.json' -ErrorAction SilentlyContinue).Count
+        if ($summaryCount -ge 3 -and -not (Test-Path -LiteralPath $recoverReconcile)) {
+            & $python $outcomeReconciler --root $root --output $recoverReconcile
+            if ($LASTEXITCODE -eq 0) {Write-Warning 'RECOVERED_RECONCILIATION_AFTER_RUN_FAILURE=TRUE'}
+        }
+    } catch {Write-Warning "RECOVERED_RECONCILIATION_FAILED=$($_.Exception.Message)"}
+    Write-Error "RECOVERY_OBSERVATION_FAILED: $failure; RUN_DIRECTORY=$root" -ErrorAction Continue
+    throw
+} finally {
+    if ($null -ne $watcherProcess -and -not $watcherProcess.HasExited) {
+        Stop-Process -Id $watcherProcess.Id -Force -ErrorAction SilentlyContinue
+    }
+    $finalDeploymentRestored=$null
+    try {
+        $finalDeployment=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+        $finalInitContainers=@(
+            $finalDeployment.spec.template.spec.initContainers |
+            Where-Object {$null -ne $_}
+        )
+        $finalInitJson=ConvertTo-Json -InputObject @($finalInitContainers) -Depth 20 -Compress
+        $finalAnnotations=$finalDeployment.spec.template.metadata.annotations
+        $finalScenarioPresent=(
+            $null -ne $finalAnnotations -and
+            @($finalAnnotations.PSObject.Properties.Name) -contains $annotationKey
+        )
+        $finalDeploymentRestored=($finalInitJson -eq $originalInitContainersJson -and -not $finalScenarioPresent)
+    } catch {
+        $finalDeploymentRestored=$null
+    }
+    if ((Test-Path -LiteralPath $root) -and -not (Test-Path -LiteralPath $actionRecord)) {
+        [ordered]@{
+            schema='NET470-RBAAC-S2-T3T6-DECISION-R01'
+            qualification='INCOMPLETE_PILOT_DIAGNOSTIC_RECORD_NOT_EFFICACY_PROOF'
+            episode_id=$episodeId
+            arm=$Arm
+            scenario='S2_T3_T6_POD_PROVISIONING_DELAY'
+            decision='NO_ACTION_RECORD_BEFORE_RUN_TERMINATION'
+            eligible_at_utc=$null
+            action_at_utc=$null
+            restoration_required=$false
+            restoration_verified=$finalDeploymentRestored
+            kubernetes_mutations_by_rbaac=0
+            run_failure=$failure
+        } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $actionRecord -Encoding UTF8
+    }
+    if ($scenarioInjected -and -not $restorationComplete) {
+        # Safety restoration is attempted even if collection or reconciliation fails.
+        $safetyFile=Join-Path $root 's2-safety-restore-deployment-patch.json'
+        $utf8NoBom=New-Object Text.UTF8Encoding($false)
+        [IO.File]::WriteAllText($safetyFile,$preflightRestore,$utf8NoBom)
+        $safetyOutput=kubectl --context net470-v3 -n net470-v3 patch deployment processing `
+            --type merge --patch-file $safetyFile 2>&1 | Out-String
+        if ($LASTEXITCODE -eq 0) {
+            $safetyRollout=kubectl --context net470-v3 -n net470-v3 rollout status deployment/processing --timeout=180s 2>&1 | Out-String
+            $safetyRolloutExit=$LASTEXITCODE
+            $safetyVerify=kubectl --context net470-v3 -n net470-v3 get deployment processing -o json | ConvertFrom-Json
+            $safetyInitContainers=@(
+                $safetyVerify.spec.template.spec.initContainers |
+                Where-Object {$null -ne $_}
+            )
+            $safetyInitJson=ConvertTo-Json -InputObject @($safetyInitContainers) -Depth 20 -Compress
+            $safetyAnnotations=$safetyVerify.spec.template.metadata.annotations
+            $safetyScenarioPresent=(
+                $null -ne $safetyAnnotations -and
+                @($safetyAnnotations.PSObject.Properties.Name) -contains $annotationKey
+            )
+            if ($safetyRolloutExit -eq 0 -and $safetyInitJson -eq $originalInitContainersJson -and -not $safetyScenarioPresent) {
+                $restorationComplete=$true
+                Write-Host 'S2_SAFETY_RESTORE_VERIFIED=TRUE DEPLOYMENT=processing'
+            } else {
+                Write-Error 'URGENT_MANUAL_RESTORE_REQUIRED: DEPLOYMENT_TEMPLATE_NOT_RESTORED' -ErrorAction Continue
+            }
+        } else {
+            Write-Error "URGENT_MANUAL_RESTORE_REQUIRED: $safetyOutput" -ErrorAction Continue
+        }
+    }
+    if ($null -ne $rawJob) {
+        if ($rawJob.State -eq 'Running') {Stop-Job $rawJob -ErrorAction SilentlyContinue}
+        Receive-Job $rawJob -ErrorAction SilentlyContinue | Out-Host
+        Remove-Job $rawJob -Force -ErrorAction SilentlyContinue
+    }
+    # Stop observation workers without erasing evidence.
+    foreach ($m in $monitors) {
+        if (-not $m.process.HasExited) {
+            Stop-Process -Id $m.process.Id -ErrorAction SilentlyContinue
+        }
+    }
+    Write-Host "EVIDENCE_DIRECTORY=$root"
+}

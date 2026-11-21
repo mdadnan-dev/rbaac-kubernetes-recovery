@@ -1,0 +1,66 @@
+{
+  "schema": "RBAAC-V1-R6-SHADOW-DECISION-R01",
+  "asof_utc": "2026-11-17T16:56:21.645910Z",
+  "mode": "SHADOW_ONLY",
+  "recommendation": "A0",
+  "target_min_replicas": null,
+  "qualified_breach": false,
+  "algorithm1_diagnosis": {
+    "qualified_live_diagnosis": false,
+    "stage": null,
+    "known_contiguous_boundaries": 0,
+    "elapsed_seconds": null,
+    "budget_seconds": null,
+    "normalized_excess": null,
+    "evidence_fraction": 0.0,
+    "temporal_actionability": 0,
+    "diagnosis_score": 0.0,
+    "blockers": [
+      "T0_ARRIVAL_NOT_PROVEN"
+    ]
+  },
+  "algorithm2_action_evaluation": {
+    "action": "A1",
+    "target_min_replicas": 2,
+    "estimated_benefit": null,
+    "normalized_resource_cost": null,
+    "utility": null,
+    "guard_feasible": false,
+    "blockers": [
+      "NOT_ACTIONABLE_A1_STAGE",
+      "ACTION_EVIDENCE_PROVENANCE_NOT_ATTESTED",
+      "MATCHED_ACTION_BENEFIT_NOT_VERIFIED",
+      "CPU_MEMORY_RESOURCE_COST_INCOMPLETE"
+    ]
+  },
+  "slo_evaluation": {
+    "qualified_breach": false,
+    "complete_windows": 0,
+    "violation_streak": 0,
+    "latest_window_age_seconds": null,
+    "latest_window_end_utc": null,
+    "blockers": [
+      "NO_COMPLETE_SLO_WINDOW",
+      "FRESH_SLO_WINDOW_NOT_PROVEN",
+      "TWO_COMPLETE_VIOLATING_WINDOWS_NOT_PROVEN"
+    ]
+  },
+  "blocking_or_context_reasons": [
+    "NO_COMPLETE_SLO_WINDOW",
+    "FRESH_SLO_WINDOW_NOT_PROVEN",
+    "TWO_COMPLETE_VIOLATING_WINDOWS_NOT_PROVEN",
+    "T0_ARRIVAL_NOT_PROVEN",
+    "NOT_ACTIONABLE_A1_STAGE",
+    "ACTION_EVIDENCE_PROVENANCE_NOT_ATTESTED",
+    "MATCHED_ACTION_BENEFIT_NOT_VERIFIED",
+    "CPU_MEMORY_RESOURCE_COST_INCOMPLETE"
+  ],
+  "authorized_live": false,
+  "live_action_authorized": false,
+  "kubernetes_mutations": 0,
+  "limitations": [
+    "Shadow recommendation only; this program contains no Kubernetes write path",
+    "A1 recommendation is not evidence of corrective-action effectiveness",
+    "Independent provenance and matched-pilot inputs remain externally auditable"
+  ]
+}

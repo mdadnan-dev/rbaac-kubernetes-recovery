@@ -1,0 +1,370 @@
+{
+  "schema": "RBAAC-V1-RECOVERED-FINAL-CSV-EVIDENCE-R01",
+  "qualification": "RETROSPECTIVE_FINAL_ONLY; ONLINE_MONITOR_FAILURE_PRESERVED",
+  "source_root": "C:\\Users\\yunus\\Documents\\slo-aware-kubernetes-recovery\\data\\rbaac-v1\\recovery-pilot-20261117T173556672Z",
+  "slo_threshold_p95_ms": 123.472,
+  "phases": [
+    {
+      "phase": "high-challenge",
+      "run_id": "V3-K-RBAAC-OBS-20261117T173556672Z-2",
+      "actual_start_utc": "2026-11-17T17:35:57.262105Z",
+      "target_rate_rps": 25,
+      "duration_seconds": 180,
+      "gap_since_previous_seconds": null,
+      "final_csv_records": 4500,
+      "workload_csv_sha256": "ed1780e011dbf5498003d58ac3a6844cc28d7c1956c7a8660079b70e8e3b9bc8",
+      "phase_metadata_sha256": "0d14de0396265491bbb26fc2fa423f51c6aded31a26ea171151f63fb02fc8beb",
+      "original_online_monitor_status": "COMPLETE_FINAL_COVERAGE",
+      "original_online_first_seen": 4500,
+      "original_online_expected": 4500
+    },
+    {
+      "phase": "low-recovery",
+      "run_id": "V3-K-RBAAC-OBS-20261117T173556672Z-3",
+      "actual_start_utc": "2026-11-17T17:39:50.375278Z",
+      "target_rate_rps": 5,
+      "duration_seconds": 300,
+      "gap_since_previous_seconds": 53.113173,
+      "final_csv_records": 1500,
+      "workload_csv_sha256": "712e8c58041a65f3231bf203a9c07ae4485e6808eaeebdf6d08f246dd86e2cb2",
+      "phase_metadata_sha256": "6648f10510085e60298cbe1fcc9966c68178def21f091d542d1f1aadf2eaba42",
+      "original_online_monitor_status": "COMPLETE_FINAL_COVERAGE",
+      "original_online_first_seen": 1500,
+      "original_online_expected": 1500
+    },
+    {
+      "phase": "post-observation",
+      "run_id": "V3-K-RBAAC-OBS-20261117T173556672Z-4",
+      "actual_start_utc": "2026-11-17T17:44:57.174031Z",
+      "target_rate_rps": 5,
+      "duration_seconds": 30,
+      "gap_since_previous_seconds": 6.798753,
+      "final_csv_records": 150,
+      "workload_csv_sha256": "f2777ef01f7f40b3f40519c5a1a0c7456bc820238c8ad4335adf95c0a92baff8",
+      "phase_metadata_sha256": "a46beec8016c33fb921fb79c2225e18885a575a3a3cd596918d57a10d8a7aab2",
+      "original_online_monitor_status": "COMPLETE_FINAL_COVERAGE",
+      "original_online_first_seen": 150,
+      "original_online_expected": 150
+    }
+  ],
+  "final_windows": [
+    {
+      "phase": "high-challenge",
+      "index": 0,
+      "window_end_utc": "2026-11-17T17:36:12.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 3560.755,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 1,
+      "window_end_utc": "2026-11-17T17:36:27.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 4077.779,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 2,
+      "window_end_utc": "2026-11-17T17:36:42.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 4985.193,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 3,
+      "window_end_utc": "2026-11-17T17:36:57.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 3631.415,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 4,
+      "window_end_utc": "2026-11-17T17:37:12.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 5923.162,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 5,
+      "window_end_utc": "2026-11-17T17:37:27.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 5398.974,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 6,
+      "window_end_utc": "2026-11-17T17:37:42.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 5118.732,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 7,
+      "window_end_utc": "2026-11-17T17:37:57.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 6678.792,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 8,
+      "window_end_utc": "2026-11-17T17:38:12.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 6604.179,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 9,
+      "window_end_utc": "2026-11-17T17:38:27.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 6374.792,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 10,
+      "window_end_utc": "2026-11-17T17:38:42.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 7363.854,
+      "slo_good_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "index": 11,
+      "window_end_utc": "2026-11-17T17:38:57.262105Z",
+      "scheduled": 375,
+      "recorded": 375,
+      "p95_ms": 5853.579,
+      "slo_good_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "index": 0,
+      "window_end_utc": "2026-11-17T17:40:05.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 133.1,
+      "slo_good_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "index": 1,
+      "window_end_utc": "2026-11-17T17:40:20.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 115.848,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 2,
+      "window_end_utc": "2026-11-17T17:40:35.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 98.991,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 3,
+      "window_end_utc": "2026-11-17T17:40:50.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 97.937,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 4,
+      "window_end_utc": "2026-11-17T17:41:05.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 81.841,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 5,
+      "window_end_utc": "2026-11-17T17:41:20.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 138.256,
+      "slo_good_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "index": 6,
+      "window_end_utc": "2026-11-17T17:41:35.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 121.29,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 7,
+      "window_end_utc": "2026-11-17T17:41:50.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 102.899,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 8,
+      "window_end_utc": "2026-11-17T17:42:05.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 94.71,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 9,
+      "window_end_utc": "2026-11-17T17:42:20.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 122.648,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 10,
+      "window_end_utc": "2026-11-17T17:42:35.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 89.09,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 11,
+      "window_end_utc": "2026-11-17T17:42:50.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 95.083,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 12,
+      "window_end_utc": "2026-11-17T17:43:05.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 93.991,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 13,
+      "window_end_utc": "2026-11-17T17:43:20.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 114.509,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 14,
+      "window_end_utc": "2026-11-17T17:43:35.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 83.715,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 15,
+      "window_end_utc": "2026-11-17T17:43:50.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 88.778,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 16,
+      "window_end_utc": "2026-11-17T17:44:05.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 77.795,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 17,
+      "window_end_utc": "2026-11-17T17:44:20.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 74.978,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 18,
+      "window_end_utc": "2026-11-17T17:44:35.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 74.056,
+      "slo_good_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "index": 19,
+      "window_end_utc": "2026-11-17T17:44:50.375278Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 76.634,
+      "slo_good_final": true
+    },
+    {
+      "phase": "post-observation",
+      "index": 0,
+      "window_end_utc": "2026-11-17T17:45:12.174031Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 74.327,
+      "slo_good_final": true
+    },
+    {
+      "phase": "post-observation",
+      "index": 1,
+      "window_end_utc": "2026-11-17T17:45:27.174031Z",
+      "scheduled": 75,
+      "recorded": 75,
+      "p95_ms": 76.628,
+      "slo_good_final": true
+    }
+  ],
+  "final_breach_confirmed": true,
+  "final_breach_at_utc": "2026-11-17T17:36:27.262105Z",
+  "final_recovery_confirmed": true,
+  "final_recovery_at_utc": "2026-11-17T17:43:20.375278Z",
+  "source_warnings": [],
+  "limitations": [
+    "Do not claim this is successful online monitor validation",
+    "Rebuilt from final client CSVs; cannot reconstruct first monitor-receipt times",
+    "Completed requests and high SLO latency do not establish stage attribution",
+    "No RBAAC T0-T8 online diagnosis, corrective action, or performance superiority demonstrated",
+    "Any positive gap between phases resets consecutive-window streaks"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "hpa_name": "processing-hpa",
+  "namespace": "net470-v3",
+  "current_replicas": 1,
+  "desired_replicas": 1,
+  "hpa_cpu_percent": 0,
+  "ready_processing_endpoints": 1,
+  "active_recovery_stage": null,
+  "window_p95_ms": null,
+  "stage_budget_seconds": null,
+  "qualified_for_live_action": false,
+  "mode": "READ_ONLY_TELEMETRY",
+  "limitations": [
+    "No stage boundary inferred from HPA status",
+    "No latency or complete SLO window in kubectl HPA status",
+    "EndpointSlice readiness is not request routing proof",
+    "No cluster memory utilization or action benefit estimate collected"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "NET470-PART2-STAGE-BUDGETS-V1",
+  "budgets": {
+    "T1_T2": {
+      "budget_seconds": 1.0
+    }
+  }
+}

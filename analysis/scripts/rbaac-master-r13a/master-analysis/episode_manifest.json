@@ -1,0 +1,29 @@
+{
+  "schema": "NET470-RBAAC-MASTER-18-EPISODE-MANIFEST-R01",
+  "description": "Frozen 18-episode multi-scenario evaluation manifest. Blocks are matched C2/RBAAC pairs.",
+  "episodes": [
+    {"scenario":"S1_T1_T2","block":1,"arm":"C2","episode_dir":"s1-t1t2-c2-20261118T093706309Z","target_metric":"t1_t2_seconds","accepted_decisions":["COUNTERFACTUAL_ELIGIBLE_NO_MUTATION","BASELINE_NO_CONTROLLER_MUTATION"]},
+    {"scenario":"S1_T1_T2","block":1,"arm":"RBAAC","episode_dir":"s1-t1t2-rbaac-20261118T095702195Z","target_metric":"t1_t2_seconds","accepted_decisions":["ACTION_EXECUTED_T1T2_BUDGET_EXCEEDED"]},
+    {"scenario":"S1_T1_T2","block":2,"arm":"C2","episode_dir":"s1-t1t2-c2-20261119T020934246Z","target_metric":"t1_t2_seconds","accepted_decisions":["COUNTERFACTUAL_ELIGIBLE_NO_MUTATION"]},
+    {"scenario":"S1_T1_T2","block":2,"arm":"RBAAC","episode_dir":"s1-t1t2-rbaac-20261119T024532364Z","target_metric":"t1_t2_seconds","accepted_decisions":["ACTION_EXECUTED_T1T2_BUDGET_EXCEEDED"]},
+
+    {"scenario":"S2_T3_T6","block":1,"arm":"C2","episode_dir":"s2-t3t6-c2-20261118T103908262Z","target_metric":"t3_t6_seconds","accepted_decisions":["BASELINE_NO_CONTROLLER_MUTATION","COUNTERFACTUAL_NO_ACTION_PROVISIONING_DELAY"]},
+    {"scenario":"S2_T3_T6","block":1,"arm":"RBAAC","episode_dir":"s2-t3t6-rbaac-20261118T105817725Z","target_metric":"t3_t6_seconds","accepted_decisions":["NO_ACTION_PROVISIONING_DELAY_NOT_SHORTENABLE_ON_ACTIVE_POD"]},
+
+    {"scenario":"S3_T6_T7","block":1,"arm":"C2","episode_dir":"s3-t6t7-c2-20261118T115622091Z","target_metric":"t6_t7_seconds","accepted_decisions":["BASELINE_FIXED_DELAY_SCENARIO_RELEASE"]},
+    {"scenario":"S3_T6_T7","block":1,"arm":"RBAAC","episode_dir":"s3-t6t7-rbaac-20261118T120922373Z","target_metric":"t6_t7_seconds","accepted_decisions":["ACTION_EXECUTED_TARGETED_READY_POD_ACTIVATION"]},
+    {"scenario":"S3_T6_T7","block":2,"arm":"C2","episode_dir":"s3-t6t7-c2-20261118T180116253Z","target_metric":"t6_t7_seconds","accepted_decisions":["BASELINE_FIXED_DELAY_SCENARIO_RELEASE"]},
+    {"scenario":"S3_T6_T7","block":2,"arm":"RBAAC","episode_dir":"s3-t6t7-rbaac-20261118T181746630Z","target_metric":"t6_t7_seconds","accepted_decisions":["ACTION_EXECUTED_TARGETED_READY_POD_ACTIVATION"]},
+
+    {"scenario":"S4_T7_T8","block":1,"arm":"C2","episode_dir":"s4-t7t8-c2-20261118T132805950Z","target_metric":"t7_t8_seconds","accepted_decisions":["COUNTERFACTUAL_ELIGIBLE_NO_MUTATION"]},
+    {"scenario":"S4_T7_T8","block":1,"arm":"RBAAC","episode_dir":"s4-t7t8-rbaac-20261118T134500682Z","target_metric":"t7_t8_seconds","accepted_decisions":["ACTION_EXECUTED_QUEUE_AWARE_BOUNDED_CAPACITY_BURST"]},
+    {"scenario":"S4_T7_T8","block":2,"arm":"C2","episode_dir":"s4-t7t8-c2-20261118T183408527Z","target_metric":"t7_t8_seconds","accepted_decisions":["COUNTERFACTUAL_ELIGIBLE_NO_MUTATION"]},
+    {"scenario":"S4_T7_T8","block":2,"arm":"RBAAC","episode_dir":"s4-t7t8-rbaac-20261118T185025458Z","target_metric":"t7_t8_seconds","accepted_decisions":["ACTION_EXECUTED_QUEUE_AWARE_BOUNDED_CAPACITY_BURST"]},
+
+    {"scenario":"S5_CAPACITY","block":1,"arm":"C2","episode_dir":"s5-capacity-c2-20261118T142727199Z","target_metric":"t7_t8_seconds","accepted_decisions":["COUNTERFACTUAL_CAPACITY_EXHAUSTED_NO_MUTATION"]},
+    {"scenario":"S5_CAPACITY","block":1,"arm":"RBAAC","episode_dir":"s5-capacity-rbaac-20261118T145025654Z","target_metric":"t7_t8_seconds","accepted_decisions":["NO_ACTION_CAPACITY_EXHAUSTED"]},
+
+    {"scenario":"S6_NO_ACTION","block":1,"arm":"C2","episode_dir":"s6-noaction-c2-20261118T163824324Z","target_metric":"t0_t1_seconds","accepted_decisions":["BASELINE_NO_ACTION_SLO_COMPLIANT"]},
+    {"scenario":"S6_NO_ACTION","block":1,"arm":"RBAAC","episode_dir":"s6-noaction-rbaac-20261118T165745840Z","target_metric":"t0_t1_seconds","accepted_decisions":["NO_ACTION_NECESSARY_SLO_COMPLIANT_NO_SCALE"]}
+  ]
+}

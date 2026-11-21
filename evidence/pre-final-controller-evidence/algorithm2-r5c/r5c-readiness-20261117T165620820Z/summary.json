@@ -1,0 +1,7 @@
+{
+  "schema": "RBAAC-V1-EPISODE-LOOP-R01",
+  "ticks_completed": 1,
+  "output_dir": "C:\\Users\\yunus\\Documents\\slo-aware-kubernetes-recovery\\data\\rbaac-v1\\r5c-readiness-20261117T165620820Z",
+  "kubernetes_mutations": 0,
+  "live_action_authorized": false
+}

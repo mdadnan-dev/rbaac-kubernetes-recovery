@@ -1,0 +1,120 @@
+{
+  "algorithm1_diagnosis": {
+    "authorized_live": false,
+    "budget_seconds": null,
+    "diagnosis_score": 0.0,
+    "eta": 0.2,
+    "evidence_fraction": 0.0,
+    "limitations": [
+      "Supporting checks and stage identity require independent provenance audit",
+      "Eta is an uncalibrated development default unless separately validated",
+      "A2-A5 and recovery credit are not implemented live"
+    ],
+    "normalized_excess": null,
+    "provisional_threshold_met": false,
+    "qualified_live_diagnosis": false,
+    "reason": "STAGE_BOUNDARIES_NOT_QUALIFIED",
+    "schema": "RBAAC-V1-ALGORITHM1-DIAGNOSIS-R01",
+    "stage": null,
+    "temporal_actionability": 0
+  },
+  "algorithm2_readiness": {
+    "asof_utc": "2026-11-17T16:56:21.645910Z",
+    "blockers": [
+      "FRESH_SLO_WINDOW_NOT_PROVEN",
+      "TWO_COMPLETE_VIOLATING_WINDOWS_NOT_PROVEN",
+      "ACTIVE_T1_T2_BOUNDARIES_NOT_QUALIFIED",
+      "ALGORITHM1_THRESHOLD_OR_ACTIONABILITY_NOT_MET",
+      "ALGORITHM1_INDEPENDENT_PROVENANCE_NOT_ATTESTED",
+      "INDEPENDENT_STAGE_CHECKS_UNVERIFIED",
+      "CPU_MEMORY_RESOURCE_COST_INCOMPLETE",
+      "MATCHED_ACTION_BENEFIT_NOT_VERIFIED",
+      "NO_GUARDED_A1_SHADOW_RECOMMENDATION"
+    ],
+    "diagnostic_prerequisites_met": false,
+    "eligible_for_live_action": false,
+    "kubernetes_mutations": 0,
+    "limitations": [
+      "Non-authorizing diagnostic gate; never calls Kubernetes patch",
+      "Historical T1-T2 upper-bound calibration is not an observed online stage",
+      "C5/C5-R2 historical policies are not replaced by this gate"
+    ],
+    "remaining_independent_checks": [
+      "VERIFY_CANONICAL_EVENT_PROVENANCE_EXTERNALLY",
+      "VERIFY_CALIBRATION_VERSION_AND_ETA",
+      "REVALIDATE_CURRENT_HPA_AND_RESOURCE_VERSION",
+      "CHECK_COOLDOWN_AND_RECOVERY_POLICY",
+      "VERIFY_ROLLBACK_AND_CRASH_RECOVERY",
+      "REQUIRE_SEPARATE_SUPERVISED_OPERATOR_APPROVAL"
+    ],
+    "schema": "RBAAC-V1-R5C-ALGORITHM2-READINESS-R01",
+    "shadow_recommendation": "A0"
+  },
+  "asof_utc": "2026-11-17T16:56:21.645910Z",
+  "blockers": [
+    "NO_TWO_COMPLETE_VIOLATING_WINDOWS",
+    "T0_ARRIVAL_NOT_PROVEN",
+    "NOT_ACTIONABLE_A1_STAGE",
+    "MATCHED_PILOT_ESTIMATE_MISSING",
+    "MEMORY_UTILIZATION_MISSING",
+    "NO_FRESH_SLO_WINDOW",
+    "NO_QUALIFIED_ACTIVE_STAGE",
+    "NO_A1_SHADOW_RECOMMENDATION",
+    "LIVE_EXECUTION_NOT_AUTHORIZED_IN_EPISODE_LOOP",
+    "CANDIDATE_SNAPSHOT_NOT_CANONICAL_T0_T8",
+    "T0_T1_T2_AND_T7_T8_INDEPENDENT_INSTRUMENTATION_REQUIRED",
+    "INDEPENDENT_STAGE_CHECKS_NOT_ATTESTED"
+  ],
+  "effective_action": "A0",
+  "known_contiguous_boundaries": 0,
+  "kubernetes_mutations": 0,
+  "latest_window_age_seconds": 21049.323945,
+  "latest_window_end_utc": "2026-11-17T11:05:32.321965Z",
+  "limitations": [
+    "Live stage provenance remains externally auditable",
+    "No HPA changes are performed",
+    "No measured recovery efficacy is established by this record"
+  ],
+  "live_action_authorized": false,
+  "live_stage_candidate_context": {
+    "asof_utc": "2026-11-17T16:56:21.645910Z",
+    "blockers": [
+      "CANDIDATE_SNAPSHOT_NOT_CANONICAL_T0_T8",
+      "T0_T1_T2_AND_T7_T8_INDEPENDENT_INSTRUMENTATION_REQUIRED",
+      "INDEPENDENT_STAGE_CHECKS_NOT_ATTESTED"
+    ],
+    "candidate_count": 4,
+    "candidate_records_available_asof": true,
+    "candidate_types": {
+      "CONTAINER_STARTED": 1,
+      "HPA_LAST_SCALE_TIME": 1,
+      "POD_CREATED": 1,
+      "POD_READY_CONDITION": 1
+    },
+    "canonical_t0_t8_event_count": 0,
+    "capture_receipts_utc": {
+      "endpointslices": "2026-11-17T16:56:21.428201Z",
+      "hpa": "2026-11-17T16:56:21.209566Z",
+      "pods": "2026-11-17T16:56:21.320834Z"
+    },
+    "eligible_for_live_action": false,
+    "kubernetes_mutations": 0,
+    "limitations": [
+      "Snapshot receipt is an availability upper bound, not native event stream",
+      "Pod and HPA candidates cannot prove all eight sequential stage boundaries",
+      "No stage diagnosis or HPA mutation authorized"
+    ],
+    "qualified_online_stage": false,
+    "schema": "RBAAC-V1-R5A-LIVE-STAGE-BINDING-R01"
+  },
+  "online_stage": null,
+  "phase": "high-challenge",
+  "schema": "RBAAC-V1-EPISODE-LOOP-R01",
+  "shadow_recommendation": "A0",
+  "slo_evidence_fresh": false,
+  "stage_budget_seconds": null,
+  "stage_elapsed_seconds": null,
+  "stage_normalized_excess": null,
+  "stage_quality": "T0_ARRIVAL_NOT_PROVEN",
+  "tick": 1
+}

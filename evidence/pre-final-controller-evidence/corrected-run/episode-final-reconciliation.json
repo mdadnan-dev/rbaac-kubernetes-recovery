@@ -1,0 +1,315 @@
+{
+  "schema": "RBAAC-V1-RETROSPECTIVE-EPISODE-RECONCILIATION-R01",
+  "qualification": "RETROSPECTIVE_FINAL_ONLY_NOT_ONLINE_DIAGNOSIS",
+  "phases": [
+    {
+      "phase": "high-challenge",
+      "start_utc": "2026-11-17T17:35:57.262105Z",
+      "request_records": 4500,
+      "expected_records": 4500,
+      "windows": 12,
+      "gap_since_previous_seconds": null
+    },
+    {
+      "phase": "low-recovery",
+      "start_utc": "2026-11-17T17:39:50.375278Z",
+      "request_records": 1500,
+      "expected_records": 1500,
+      "windows": 20,
+      "gap_since_previous_seconds": 53.113173
+    },
+    {
+      "phase": "post-observation",
+      "start_utc": "2026-11-17T17:44:57.174031Z",
+      "request_records": 150,
+      "expected_records": 150,
+      "windows": 2,
+      "gap_since_previous_seconds": 6.798753
+    }
+  ],
+  "final_windows": [
+    {
+      "phase": "high-challenge",
+      "window": 0,
+      "p95_ms": 3560.755,
+      "final_slo_good": false,
+      "breach_confirmed_final": false,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 1,
+      "p95_ms": 4077.779,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 2,
+      "p95_ms": 4985.193,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 3,
+      "p95_ms": 3631.415,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 4,
+      "p95_ms": 5923.162,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 5,
+      "p95_ms": 5398.974,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 6,
+      "p95_ms": 5118.732,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 7,
+      "p95_ms": 6678.792,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 8,
+      "p95_ms": 6604.179,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 9,
+      "p95_ms": 6374.792,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 10,
+      "p95_ms": 7363.854,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "high-challenge",
+      "window": 11,
+      "p95_ms": 5853.579,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 0,
+      "p95_ms": 133.1,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 1,
+      "p95_ms": 115.848,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 2,
+      "p95_ms": 98.991,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 3,
+      "p95_ms": 97.937,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 4,
+      "p95_ms": 81.841,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 5,
+      "p95_ms": 138.256,
+      "final_slo_good": false,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 6,
+      "p95_ms": 121.29,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 7,
+      "p95_ms": 102.899,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 8,
+      "p95_ms": 94.71,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 9,
+      "p95_ms": 122.648,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 10,
+      "p95_ms": 89.09,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 11,
+      "p95_ms": 95.083,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 12,
+      "p95_ms": 93.991,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": false
+    },
+    {
+      "phase": "low-recovery",
+      "window": 13,
+      "p95_ms": 114.509,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 14,
+      "p95_ms": 83.715,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 15,
+      "p95_ms": 88.778,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 16,
+      "p95_ms": 77.795,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 17,
+      "p95_ms": 74.978,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 18,
+      "p95_ms": 74.056,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "low-recovery",
+      "window": 19,
+      "p95_ms": 76.634,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "post-observation",
+      "window": 0,
+      "p95_ms": 74.327,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    },
+    {
+      "phase": "post-observation",
+      "window": 1,
+      "p95_ms": 76.628,
+      "final_slo_good": true,
+      "breach_confirmed_final": true,
+      "recovery_confirmed_final": true
+    }
+  ],
+  "breach_confirmed_final": true,
+  "breach_at_utc": "2026-11-17T17:36:27.262105Z",
+  "recovery_confirmed_final": true,
+  "recovery_at_utc": "2026-11-17T17:43:20.375278Z",
+  "live_actions_authorized": false,
+  "kubernetes_mutations_by_rbaac": 0,
+  "limitations": [
+    "Final-window timestamps are not collector availability timestamps",
+    "T0-T8 online diagnosis, measured stage attribution, and action efficacy not established",
+    "Unmonitored transition gaps are excluded; recovery timing is not a controlled T0-T8 outcome"
+  ]
+}

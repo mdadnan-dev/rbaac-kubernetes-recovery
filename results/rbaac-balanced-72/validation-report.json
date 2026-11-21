@@ -1,0 +1,444 @@
+{
+  "schema": "NET470-RBAAC-BALANCED-72-EPISODE-VALIDATION-R01",
+  "episode_count": 72,
+  "valid_episode_count": 72,
+  "invalid_episode_count": 0,
+  "matched_blocks": 36,
+  "matched_blocks_per_scenario": 6,
+  "right_censored_t8_count": 2,
+  "no_scale_count": 12,
+  "decision_correct_count": 54,
+  "validation": [
+    {
+      "episode": "s1-t1t2-c2-20261118T093706309Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261118T095702195Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261119T020934246Z",
+      "errors": [],
+      "warnings": [
+        "VALID_RIGHT_CENSORED_T8"
+      ]
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261119T024532364Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261120T054239488Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261120T061701881Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261120T224015496Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261120T225632416Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261120T184926479Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261120T190555363Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-c2-20261120T090520567Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s1-t1t2-rbaac-20261120T092202166Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261118T103908262Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261118T105817725Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261120T202627296Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261120T204323999Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261120T070839629Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261120T072554642Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261120T210037109Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261120T211745410Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-c2-20261120T120626429Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261120T124156970Z",
+      "errors": [],
+      "warnings": [
+        "VALID_RIGHT_CENSORED_T8"
+      ]
+    },
+    {
+      "episode": "s2-t3t6-c2-20261120T163650707Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s2-t3t6-rbaac-20261120T165400079Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s3-t6t7-c2-20261118T115622091Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261118T120922373Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261118T180116253Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261118T181746630Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261120T220647151Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261120T222333448Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261120T045019523Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261120T050725759Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261120T151247925Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261120T152934218Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-c2-20261120T143912733Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s3-t6t7-rbaac-20261120T145609428Z",
+      "errors": [],
+      "warnings": [
+        "S3_SCENARIO_SPECIFIC_RESTORATION_EVIDENCE_ACCEPTED"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-c2-20261118T132805950Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261118T134500682Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-c2-20261118T183408527Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261118T185025458Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-c2-20261120T192211385Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261120T193827314Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-c2-20261120T231249700Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261120T232902445Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-c2-20261120T181655333Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261120T183310906Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-c2-20261120T171102860Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s4-t7t8-rbaac-20261120T172743842Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261118T142727199Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261118T145025654Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s5-capacity-c2-20261120T154557400Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261120T160233078Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261120T174427901Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261120T180039428Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261120T133325816Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261120T134955571Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261120T130008887Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261120T131654839Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-c2-20261120T063339816Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s5-capacity-rbaac-20261120T065149129Z",
+      "errors": [],
+      "warnings": [
+        "DECISION_NOT_IN_PREDECLARED_SET:GATE_NOT_REACHED_NO_MUTATION"
+      ]
+    },
+    {
+      "episode": "s6-noaction-c2-20261118T163824324Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261118T165745840Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261120T081504417Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261120T083124904Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261120T074304044Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261120T075904561Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261120T140646097Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261120T142300894Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261120T213505363Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261120T215056359Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-c2-20261120T195445393Z",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "s6-noaction-rbaac-20261120T201034656Z",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "limitations": [
+    "Results apply to the frozen NET470 Kubernetes environment and workload.",
+    "Backlog is schedule-minus-completion unless direct queue telemetry is available.",
+    "T8-only right censoring is retained rather than imputed.",
+    "Six matched blocks per scenario support exploratory paired inference, not universal superiority.",
+    "Scenario-specific packages are a component-level evaluation; they are not evidence for an untested unified controller."
+  ]
+}

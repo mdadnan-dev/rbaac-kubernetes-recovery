@@ -1,0 +1,22 @@
+{
+  "schema": "RBAAC-V1-R6-SHADOW-INPUT-R01",
+  "asof_utc": "2026-11-17T18:00:00Z",
+  "slo_windows": [
+    {
+      "window_end_utc": "2026-11-17T17:59:50Z",
+      "p95_ms": 400.0,
+      "complete_asof": false
+    }
+  ],
+  "stage_events": [],
+  "supporting_checks": {},
+  "hpa": {
+    "min_replicas": 1,
+    "max_replicas": 5,
+    "current_replicas": 1,
+    "ready_endpoints": 1,
+    "pending_pods": 0,
+    "resource_version": "1"
+  },
+  "action_evidence": {}
+}

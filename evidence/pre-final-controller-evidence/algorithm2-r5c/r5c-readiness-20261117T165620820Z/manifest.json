@@ -1,0 +1,13 @@
+{
+  "schema": "RBAAC-V1-EPISODE-LOOP-R01",
+  "mode": "READ_ONLY",
+  "phase": "high-challenge",
+  "max_ticks": 1,
+  "interval_seconds": 1.0,
+  "max_window_age_seconds": 45.0,
+  "slo_source": "C:\\Users\\yunus\\Documents\\slo-aware-kubernetes-recovery\\data\\rbaac-v1\\pilot-v2-V3-K-RBAAC-OBS-20261117T110230964Z\\observation\\online-slo.jsonl",
+  "calibration_source": "C:\\Users\\yunus\\Documents\\slo-aware-kubernetes-recovery\\controllers-and-runners\\part2-multistage-controller\\config\\stage-budgets.json",
+  "canonical_arrivals_source": null,
+  "offline_provenance_source": null,
+  "kubernetes_mutations": 0
+}

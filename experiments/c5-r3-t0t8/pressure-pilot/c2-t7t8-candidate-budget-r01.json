@@ -1,0 +1,28 @@
+{
+  "schema": "NET470-C5R3-C2-T7T8-CANDIDATE-CALIBRATION-R01",
+  "qualification": "RETROSPECTIVE_FIRST_ACTIVATED_POD_PATH_NOT_LIVE_ACTION_AUTHORITY",
+  "contract": "STAGE_CONTRACT_R02",
+  "phase_id": "high-challenge",
+  "rate_rps": 20,
+  "work_units": 25000,
+  "window_seconds": 15,
+  "n": 6,
+  "median_seconds": 38.3059065,
+  "mad_seconds": 12.3232135,
+  "budget_seconds": 75.275547,
+  "rule": "median + 3 * max(MAD, 1 second)",
+  "episodes": [
+    {"episode_id": "C2-T0T8-20261117T231032278Z", "delay_seconds": 42.144060},
+    {"episode_id": "C2-T0T8-20261117T232428402Z", "delay_seconds": 53.748775},
+    {"episode_id": "C2-T0T8-20261117T233534893Z", "delay_seconds": 34.467753},
+    {"episode_id": "C2-T0T8-20261117T235116053Z", "delay_seconds": 24.580620},
+    {"episode_id": "C2-T0T8-20261118T000059065Z", "delay_seconds": 18.808975},
+    {"episode_id": "C2-T0T8-20261118T001114060Z", "delay_seconds": 49.227047}
+  ],
+  "limitations": [
+    "T2-T7 were retrospectively qualified from native candidates, not recorded as canonical boundaries during the episodes",
+    "First-activated-pod selection was frozen after the six-run instrumentation study and before treatment trials",
+    "A single compliant T8 window is distinct from eight-window sustained recovery",
+    "This budget does not authorize a Kubernetes mutation or establish action efficacy"
+  ]
+}

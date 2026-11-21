@@ -1,0 +1,571 @@
+{
+  "candidates": [
+    {
+      "authorized_live": false,
+      "availability_proven": true,
+      "candidate": "HPA_LAST_SCALE_TIME",
+      "canonical_stage_qualified": false,
+      "observed_at_utc": "2026-11-17T16:56:21.209566Z",
+      "occurred_at_utc": "2026-11-17T14:19:48Z",
+      "quality": "HPA_STATUS_POLL_NOT_T1_T2_NATIVE_BOUNDARY",
+      "source": "hpa.status.lastScaleTime",
+      "source_identity": "5007eab4-e1de-4499-93cf-0590cd627a53",
+      "time_order_valid": true
+    },
+    {
+      "authorized_live": false,
+      "availability_proven": true,
+      "candidate": "POD_CREATED",
+      "canonical_stage_qualified": false,
+      "observed_at_utc": "2026-11-17T16:56:21.320834Z",
+      "occurred_at_utc": "2026-11-05T19:06:19Z",
+      "quality": "K8S_POD_SNAPSHOT_NOT_CANONICAL_T_STAGE",
+      "source": "pod.status",
+      "source_identity": "e650a7d8-f541-4e70-9571-8e2e12ea6a9a",
+      "time_order_valid": true
+    },
+    {
+      "authorized_live": false,
+      "availability_proven": true,
+      "candidate": "CONTAINER_STARTED",
+      "canonical_stage_qualified": false,
+      "observed_at_utc": "2026-11-17T16:56:21.320834Z",
+      "occurred_at_utc": "2026-11-17T09:14:35Z",
+      "quality": "K8S_POD_SNAPSHOT_NOT_CANONICAL_T_STAGE",
+      "source": "pod.status",
+      "source_identity": "e650a7d8-f541-4e70-9571-8e2e12ea6a9a",
+      "time_order_valid": true
+    },
+    {
+      "authorized_live": false,
+      "availability_proven": true,
+      "candidate": "POD_READY_CONDITION",
+      "canonical_stage_qualified": false,
+      "observed_at_utc": "2026-11-17T16:56:21.320834Z",
+      "occurred_at_utc": "2026-11-17T09:14:43Z",
+      "quality": "K8S_POD_SNAPSHOT_NOT_CANONICAL_T_STAGE",
+      "source": "pod.status",
+      "source_identity": "e650a7d8-f541-4e70-9571-8e2e12ea6a9a",
+      "time_order_valid": true
+    }
+  ],
+  "context": "net470-v3",
+  "hpa_name": "processing-hpa",
+  "kubernetes_mutations": 0,
+  "label_selector": "app.kubernetes.io/name=processing",
+  "limitations": [
+    "Snapshot receipt times are conservative upper bounds, not exact event delivery times",
+    "Candidate timestamps are not automatically canonical T0-T8 evidence",
+    "T0 and T8 require separate timestamped SLO-window instrumentation",
+    "T7 requires request-to-pod activation evidence; EndpointSlice readiness alone is insufficient",
+    "No live RBAAC action or stage diagnosis authorized"
+  ],
+  "live_action_authorized": false,
+  "namespace": "net470-v3",
+  "schema": "RBAAC-V1-LIVE-ARRIVAL-SNAPSHOT-R01",
+  "snapshots": {
+    "endpointslices": {
+      "data": {
+        "apiVersion": "v1",
+        "items": [
+          {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": [
+              {
+                "addresses": [
+                  "10.244.0.7"
+                ],
+                "conditions": {
+                  "ready": true,
+                  "serving": true,
+                  "terminating": false
+                },
+                "nodeName": "net470-v3",
+                "targetRef": {
+                  "kind": "Pod",
+                  "name": "processing-cbccfd589-jm9kv",
+                  "namespace": "net470-v3",
+                  "uid": "e650a7d8-f541-4e70-9571-8e2e12ea6a9a"
+                }
+              }
+            ],
+            "kind": "EndpointSlice",
+            "metadata": {
+              "annotations": {
+                "endpoints.kubernetes.io/last-change-trigger-time": "2026-11-17T14:19:49Z"
+              },
+              "creationTimestamp": "2026-10-04T05:36:36Z",
+              "generateName": "processing-",
+              "generation": 3785,
+              "labels": {
+                "app.kubernetes.io/name": "processing",
+                "app.kubernetes.io/part-of": "net470-v3",
+                "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+                "kubernetes.io/service-name": "processing"
+              },
+              "name": "processing-qjt2s",
+              "namespace": "net470-v3",
+              "ownerReferences": [
+                {
+                  "apiVersion": "v1",
+                  "blockOwnerDeletion": true,
+                  "controller": true,
+                  "kind": "Service",
+                  "name": "processing",
+                  "uid": "d277f933-b7fa-4d5c-ab07-327929474694"
+                }
+              ],
+              "resourceVersion": "1165790",
+              "uid": "2578c62f-bf31-4e77-b1f1-02d17ae26e81"
+            },
+            "ports": [
+              {
+                "name": "http",
+                "port": 8000,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "kind": "List",
+        "metadata": {
+          "resourceVersion": ""
+        }
+      },
+      "observed_at_utc": "2026-11-17T16:56:21.428201Z",
+      "resource_version": ""
+    },
+    "hpa": {
+      "data": {
+        "apiVersion": "autoscaling/v2",
+        "kind": "HorizontalPodAutoscaler",
+        "metadata": {
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"autoscaling/v2\",\"kind\":\"HorizontalPodAutoscaler\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"processing\",\"app.kubernetes.io/part-of\":\"net470-v3\",\"net470.depaul.edu/baseline\":\"class-project-v1-1\"},\"name\":\"processing-hpa\",\"namespace\":\"net470-v3\"},\"spec\":{\"behavior\":{\"scaleDown\":{\"policies\":[{\"periodSeconds\":60,\"type\":\"Percent\",\"value\":100}],\"selectPolicy\":\"Max\",\"stabilizationWindowSeconds\":300},\"scaleUp\":{\"policies\":[{\"periodSeconds\":60,\"type\":\"Pods\",\"value\":4},{\"periodSeconds\":60,\"type\":\"Percent\",\"value\":100}],\"selectPolicy\":\"Max\",\"stabilizationWindowSeconds\":0}},\"maxReplicas\":5,\"metrics\":[{\"resource\":{\"name\":\"cpu\",\"target\":{\"averageUtilization\":55,\"type\":\"Utilization\"}},\"type\":\"Resource\"}],\"minReplicas\":1,\"scaleTargetRef\":{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"name\":\"processing\"}}}\n"
+          },
+          "creationTimestamp": "2026-10-06T12:20:28Z",
+          "generation": 322,
+          "labels": {
+            "app.kubernetes.io/name": "processing",
+            "app.kubernetes.io/part-of": "net470-v3",
+            "net470.depaul.edu/baseline": "class-project-v1-1"
+          },
+          "name": "processing-hpa",
+          "namespace": "net470-v3",
+          "resourceVersion": "1169153",
+          "uid": "5007eab4-e1de-4499-93cf-0590cd627a53"
+        },
+        "spec": {
+          "behavior": {
+            "scaleDown": {
+              "policies": [
+                {
+                  "periodSeconds": 60,
+                  "type": "Percent",
+                  "value": 100
+                }
+              ],
+              "selectPolicy": "Max",
+              "stabilizationWindowSeconds": 300
+            },
+            "scaleUp": {
+              "policies": [
+                {
+                  "periodSeconds": 60,
+                  "type": "Pods",
+                  "value": 4
+                },
+                {
+                  "periodSeconds": 60,
+                  "type": "Percent",
+                  "value": 100
+                }
+              ],
+              "selectPolicy": "Max",
+              "stabilizationWindowSeconds": 0
+            }
+          },
+          "maxReplicas": 5,
+          "metrics": [
+            {
+              "resource": {
+                "name": "cpu",
+                "target": {
+                  "averageUtilization": 55,
+                  "type": "Utilization"
+                }
+              },
+              "type": "Resource"
+            }
+          ],
+          "minReplicas": 1,
+          "scaleTargetRef": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "processing"
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-17T16:01:49Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-11-17T09:16:21Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-11-17T14:33:13Z",
+              "message": "the desired replica count is less than the minimum replica count",
+              "reason": "TooFewReplicas",
+              "status": "True",
+              "type": "ScalingLimited"
+            },
+            {
+              "lastTransitionTime": "2026-10-06T13:01:39Z",
+              "message": "the HPA controller did not scale the workload to zero",
+              "reason": "NotScaledToZero",
+              "status": "False",
+              "type": "ScaledToZero"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 0,
+                  "averageValue": "3m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 1,
+          "desiredReplicas": 1,
+          "lastScaleTime": "2026-11-17T14:19:48Z",
+          "observedGeneration": 322
+        }
+      },
+      "observed_at_utc": "2026-11-17T16:56:21.209566Z",
+      "resource_version": "1169153"
+    },
+    "pods": {
+      "data": {
+        "apiVersion": "v1",
+        "items": [
+          {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+              "creationTimestamp": "2026-11-05T19:06:19Z",
+              "generateName": "processing-cbccfd589-",
+              "generation": 1,
+              "labels": {
+                "app.kubernetes.io/component": "cpu-worker",
+                "app.kubernetes.io/name": "processing",
+                "app.kubernetes.io/part-of": "net470-v3",
+                "app.kubernetes.io/version": "q1",
+                "net470.depaul.edu/resource-class": "qualification-provisional",
+                "pod-template-hash": "cbccfd589"
+              },
+              "name": "processing-cbccfd589-jm9kv",
+              "namespace": "net470-v3",
+              "ownerReferences": [
+                {
+                  "apiVersion": "apps/v1",
+                  "blockOwnerDeletion": true,
+                  "controller": true,
+                  "kind": "ReplicaSet",
+                  "name": "processing-cbccfd589",
+                  "uid": "38605432-8023-4f4f-8db8-2f5ef089a3a4"
+                }
+              ],
+              "resourceVersion": "1148506",
+              "uid": "e650a7d8-f541-4e70-9571-8e2e12ea6a9a"
+            },
+            "spec": {
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "IMAGE_VERSION",
+                      "value": "g4prep-a01"
+                    },
+                    {
+                      "name": "POD_NAME",
+                      "valueFrom": {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.name"
+                        }
+                      }
+                    },
+                    {
+                      "name": "POD_UID",
+                      "valueFrom": {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.uid"
+                        }
+                      }
+                    },
+                    {
+                      "name": "POD_NAMESPACE",
+                      "valueFrom": {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        }
+                      }
+                    },
+                    {
+                      "name": "NODE_NAME",
+                      "valueFrom": {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "spec.nodeName"
+                        }
+                      }
+                    }
+                  ],
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "net470-v3-config"
+                      }
+                    }
+                  ],
+                  "image": "net470-v3-processing:g4prep-a01",
+                  "imagePullPolicy": "IfNotPresent",
+                  "livenessProbe": {
+                    "failureThreshold": 6,
+                    "httpGet": {
+                      "path": "/health/live",
+                      "port": "http",
+                      "scheme": "HTTP"
+                    },
+                    "periodSeconds": 10,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 5
+                  },
+                  "name": "processing",
+                  "ports": [
+                    {
+                      "containerPort": 8000,
+                      "name": "http",
+                      "protocol": "TCP"
+                    }
+                  ],
+                  "readinessProbe": {
+                    "failureThreshold": 6,
+                    "httpGet": {
+                      "path": "/health/ready",
+                      "port": "http",
+                      "scheme": "HTTP"
+                    },
+                    "periodSeconds": 2,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 5
+                  },
+                  "resources": {
+                    "limits": {
+                      "memory": "256Mi"
+                    },
+                    "requests": {
+                      "cpu": "350m",
+                      "memory": "64Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "readOnlyRootFilesystem": true
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 30,
+                    "httpGet": {
+                      "path": "/health/live",
+                      "port": "http",
+                      "scheme": "HTTP"
+                    },
+                    "periodSeconds": 1,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 1
+                  },
+                  "terminationMessagePath": "/dev/termination-log",
+                  "terminationMessagePolicy": "File"
+                }
+              ],
+              "dnsPolicy": "ClusterFirst",
+              "enableServiceLinks": true,
+              "nodeName": "net470-v3",
+              "preemptionPolicy": "PreemptLowerPriority",
+              "priority": 0,
+              "restartPolicy": "Always",
+              "schedulerName": "default-scheduler",
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 10001,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "serviceAccount": "default",
+              "serviceAccountName": "default",
+              "terminationGracePeriodSeconds": 30,
+              "tolerations": [
+                {
+                  "effect": "NoExecute",
+                  "key": "node.kubernetes.io/not-ready",
+                  "operator": "Exists",
+                  "tolerationSeconds": 300
+                },
+                {
+                  "effect": "NoExecute",
+                  "key": "node.kubernetes.io/unreachable",
+                  "operator": "Exists",
+                  "tolerationSeconds": 300
+                }
+              ]
+            },
+            "status": {
+              "allocatedResources": {
+                "cpu": "350m",
+                "memory": "64Mi"
+              },
+              "conditions": [
+                {
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-17T09:14:34Z",
+                  "observedGeneration": 1,
+                  "status": "True",
+                  "type": "PodReadyToStartContainers"
+                },
+                {
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-05T19:06:19Z",
+                  "observedGeneration": 1,
+                  "status": "True",
+                  "type": "Initialized"
+                },
+                {
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-17T09:14:43Z",
+                  "observedGeneration": 1,
+                  "status": "True",
+                  "type": "Ready"
+                },
+                {
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-17T09:14:43Z",
+                  "observedGeneration": 1,
+                  "status": "True",
+                  "type": "ContainersReady"
+                },
+                {
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-05T19:06:19Z",
+                  "observedGeneration": 1,
+                  "status": "True",
+                  "type": "PodScheduled"
+                }
+              ],
+              "containerStatuses": [
+                {
+                  "allocatedResources": {
+                    "cpu": "350m",
+                    "memory": "64Mi"
+                  },
+                  "containerID": "containerd://855f3dee128e95d3f225aede5c61b21ae8f6c13b47f68e9eba6a076768680578",
+                  "image": "docker.io/library/net470-v3-processing:g4prep-a01",
+                  "imageID": "sha256:90e606216c9d933c365348347b51416e8231f8a5cb458eb4608c4422331639a3",
+                  "lastState": {
+                    "terminated": {
+                      "containerID": "containerd://c8830df2a24ec0126ec67649d8c3493ed4331f769b1141291c4e429c2e23e717",
+                      "exitCode": 255,
+                      "finishedAt": "2026-11-17T09:14:26Z",
+                      "reason": "Unknown",
+                      "startedAt": "2026-11-16T22:16:44Z"
+                    }
+                  },
+                  "name": "processing",
+                  "ready": true,
+                  "resources": {
+                    "limits": {
+                      "memory": "256Mi"
+                    },
+                    "requests": {
+                      "cpu": "350m",
+                      "memory": "64Mi"
+                    }
+                  },
+                  "restartCount": 3,
+                  "started": true,
+                  "state": {
+                    "running": {
+                      "startedAt": "2026-11-17T09:14:35Z"
+                    }
+                  },
+                  "user": {
+                    "linux": {
+                      "gid": 10001,
+                      "supplementalGroups": [
+                        10001
+                      ],
+                      "uid": 10001
+                    }
+                  }
+                }
+              ],
+              "hostIP": "192.168.58.2",
+              "hostIPs": [
+                {
+                  "ip": "192.168.58.2"
+                }
+              ],
+              "observedGeneration": 1,
+              "phase": "Running",
+              "podIP": "10.244.0.7",
+              "podIPs": [
+                {
+                  "ip": "10.244.0.7"
+                }
+              ],
+              "qosClass": "Burstable",
+              "resources": {
+                "limits": {
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "334m",
+                  "memory": "64Mi"
+                }
+              },
+              "startTime": "2026-11-05T19:06:19Z"
+            }
+          }
+        ],
+        "kind": "List",
+        "metadata": {
+          "resourceVersion": ""
+        }
+      },
+      "observed_at_utc": "2026-11-17T16:56:21.320834Z",
+      "resource_version": ""
+    }
+  }
+}
