@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or evaluation package, please cite it."
+title: "Recovery-Budget-Aware Adaptive Control for SLO-Constrained Kubernetes Microservices"
+type: software
+authors:
+  - family-names: "Mohammed"
+    given-names: "Adnan Yunus"
+date-released: "2026-11-22"
+repository-code: "https://github.com/mdadnan-dev/rbaac-kubernetes-recovery"
+license: MIT

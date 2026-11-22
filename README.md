@@ -70,3 +70,11 @@ label. These limitations are preserved rather than hidden.
 
 The submitted report is
 [`paper/final-r17/NET470_RBAAC_Final_Paper_R17_6Pages.pdf`](paper/final-r17/NET470_RBAAC_Final_Paper_R17_6Pages.pdf).
+## Publication and evaluated evidence
+
+- Repository: https://github.com/mdadnan-dev/rbaac-kubernetes-recovery
+- Final paper: paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf
+- Overleaf source: paper/overleaf-r22/
+- Balanced evaluation: 72 valid episodes in 36 matched C2/RBAAC blocks
+- SLO-violation area: 31 exact matched pairs; four right-censored lower bounds; one missing reconciliation
+- Violation-area outputs: results/rbaac-violation-area/

@@ -1,0 +1,7 @@
+scenario,n_total_pairs,n_exact_pairs,mean_difference_rbaac_minus_c2_seconds,median_difference_rbaac_minus_c2_seconds,sd_difference_seconds,mean_percent_reduction_vs_c2,median_percent_reduction_vs_c2
+S1_T1_T2,6,4,417.200134,405.08753,584.773509,-33.643442,-29.942414
+S2_T3_T6,6,5,36.656651,-108.008091,377.81703,-4.566512,5.716129
+S3_T6_T7,6,6,1069.684847,249.306543,3389.246427,-24.855981,-30.998083
+S4_T7_T8,6,5,2012.968584,-589.494825,5024.815295,-71.926065,5.444427
+S5_CAPACITY,6,5,862.139189,-255.592118,5363.20636,-31.447227,6.573485
+S6_NO_ACTION,6,6,0.0,0.0,0.0,0.0,0.0

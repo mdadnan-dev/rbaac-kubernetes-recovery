@@ -1,0 +1,17 @@
+{
+  "schema": "RBAAC-VIOLATION-AREA-ANALYSIS-R01",
+  "threshold_ms": 123.472,
+  "window_seconds": 15.0,
+  "definition": "sum(max(0,(p95_ms-threshold_ms)/threshold_ms)*overlap_seconds)",
+  "episodes": 72,
+  "matched_pairs": 36,
+  "exact_matched_pairs": 31,
+  "status_counts": {
+    "EXACT_RECOVERED": 56,
+    "EXACT_ZERO_NO_BREACH": 11,
+    "LOWER_BOUND_RIGHT_CENSORED": 4,
+    "RECONCILIATION_MISSING": 1
+  },
+  "comparison_rule": "Paired comparisons use only pairs for which both arms have exact area.",
+  "censoring_rule": "Unrecovered or missing-p95 intervals are reported as lower bounds and excluded from exact paired summaries."
+}
