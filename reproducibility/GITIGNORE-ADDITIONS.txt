@@ -1,0 +1,6 @@
+# Generated clean-system reproduction artifacts
+controllers-and-runners/rbaac-v1/.venv/
+reproduction-receipts/
+**/__pycache__/
+*.pyc
+

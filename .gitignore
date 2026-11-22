@@ -57,3 +57,6 @@ data/rbaac-v1/
 **/*.pfx
 **/*.p12
 temp/
+# Generated clean-system reproduction artifacts
+controllers-and-runners/rbaac-v1/.venv/
+reproduction-receipts/

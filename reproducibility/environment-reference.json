@@ -1,0 +1,28 @@
+{
+  "schema": "NET470-RBAAC-ENVIRONMENT-REFERENCE-R01",
+  "operating_system": "Windows 11 x64",
+  "hardware_reference": {
+    "cpu": "AMD Ryzen 7 4800H, 8 cores / 16 threads",
+    "memory_gb": 24,
+    "gpu": "NVIDIA RTX 3050 4 GB (not required by the controller)"
+  },
+  "container_platform": {
+    "minikube_profile": "net470-v3",
+    "kubernetes_version": "v1.37.0",
+    "container_runtime": "containerd 2.3.4"
+  },
+  "experiment_contract": {
+    "namespace": "net470-v3",
+    "hpa": "processing-hpa",
+    "hpa_min_replicas": 1,
+    "hpa_max_replicas": 5,
+    "hpa_target_cpu_percent": 55,
+    "slo_p95_threshold_ms": 123.472,
+    "slo_window_seconds": 15,
+    "high_challenge_rps": 20,
+    "low_recovery_rps": 5,
+    "post_observation_rps": 5
+  },
+  "note": "00-Preflight.ps1 captures actual tool versions on the reproduction host. Differences must be disclosed rather than silently ignored."
+}
+
