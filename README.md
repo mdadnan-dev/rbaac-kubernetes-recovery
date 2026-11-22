@@ -9,7 +9,7 @@ six-page final report for a NET 470 research project at DePaul University.
 The original utility-based C5 controller did not outperform tuned HPA (C2) in
 the frozen 125-episode study. That negative result motivated RBAAC, which uses
 canonical T0--T8 evidence, stage-specific actionability guards, and outcome
-verification. The final 18-episode campaign covered six controlled conditions.
+verification. The initial 18-episode mechanism campaign covered six controlled conditions. It was later expanded to the balanced 72-episode evaluation linked below.
 
 | Scenario | Target | RBAAC behavior | Descriptive result |
 |---|---:|---|---:|
@@ -20,7 +20,7 @@ verification. The final 18-episode campaign covered six controlled conditions.
 | S5 exhausted capacity | Actionability | No mutation at quota/replica limit | Guard-correctness evidence |
 | S6 compliant load | No breach | No action and no scale-out | 3,150/3,150 completions per arm |
 
-All 18 final episodes passed evidence admission. They scheduled 128,700
+All 18 episodes in the initial mechanism campaign passed evidence admission. They scheduled 128,700
 requests and completed 128,696 (99.9969%). Decision correctness was 16/18.
 Because each scenario contains only one or two matched blocks, these are
 mechanism and practical-effect results, not population-level superiority.
@@ -34,8 +34,22 @@ mechanism and practical-effect results, not population-level superiority.
 - **C3:** diagnosis-only controller.
 - **C4:** guarded adaptive HPA-floor controller.
 - **C5:** original utility-based replica-floor controller.
-- **C5-R2/C5-R3:** exploratory refinements and online T0--T8 capture.
+- **C5-R2:** completed exploratory replicated evaluation with derived tables and a comparison figure.
+- **C5-R3:** T0--T8 pilot packages, stage contracts, capture tools, and raw pilot evidence; no consolidated final C5-R3 result tables are published.
 - **RBAAC:** recovery-budget-aware stage-specific controller.
+
+## Results navigation
+
+| Evaluation | Scope | Results and evidence |
+|---|---|---|
+| Primary C1--C5 | 125 scientifically admissible episodes | [`analysis/outputs/primary-c1-c5`](analysis/outputs/primary-c1-c5) and [`experiments/primary-c1-c5/derived-data`](experiments/primary-c1-c5/derived-data) |
+| C5-R2 | 15-episode exploratory replicated evaluation | [`analysis/outputs/c5-r2`](analysis/outputs/c5-r2) and [`experiments/c5-r2/derived-data`](experiments/c5-r2/derived-data) |
+| C5-R3 | Pilot runners, stage contracts, and T0--T8 capture packages; not a completed consolidated evaluation | [`experiments/c5-r3-t0t8`](experiments/c5-r3-t0t8) |
+| Balanced RBAAC | 72 valid episodes in 36 matched C2/RBAAC blocks | [`results/rbaac-balanced-72`](results/rbaac-balanced-72) |
+| SLO-violation area | 72 episodes; 31 exact matched pairs with explicit censoring treatment | [`results/rbaac-violation-area`](results/rbaac-violation-area) |
+| Reproducibility | Preflight, dependency setup, published-result verification, application smoke test, and campaign runners | [`reproducibility`](reproducibility) |
+
+A consolidated directory guide is available in [`results/README.md`](results/README.md).
 
 ## Repository map
 
@@ -45,7 +59,8 @@ mechanism and practical-effect results, not population-level superiority.
 - `analysis/`: analysis programs and compact final tables.
 - `figures/`: publication figures grouped by evaluation family.
 - `evidence/`: public audit, checksums, evidence scope, and exclusions.
-- `paper/final-r17/`: six-page report source, figures, and compiled PDF.
+- `paper/final/`: current six-page R22 PDF and publication files.
+- `paper/overleaf-r22/`: current Overleaf source.
 - `docs/`: environment, reproducibility guide, and limitations.
 - `tests/`: test instructions; component tests also live beside their code.
 
@@ -68,8 +83,8 @@ label. These limitations are preserved rather than hidden.
 
 ## Report
 
-The submitted report is
-[`paper/final-r17/NET470_RBAAC_Final_Paper_R17_6Pages.pdf`](paper/final-r17/NET470_RBAAC_Final_Paper_R17_6Pages.pdf).
+The current six-page report is
+[`paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf`](paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf).
 ## Publication and evaluated evidence
 
 - Repository: https://github.com/mdadnan-dev/rbaac-kubernetes-recovery
