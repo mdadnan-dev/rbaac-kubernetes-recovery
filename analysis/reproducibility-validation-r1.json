@@ -1,0 +1,38 @@
+{
+    "schema":  "NET470-RBAAC-REPRODUCIBILITY-VALIDATION-R01",
+    "validated_at_utc":  "2026-11-22T16:00:07.7098682Z",
+    "tested_commit":  "b675ac4e139e216badf164fbc767721ed38ac0c4",
+    "published_evaluation":  {
+                                 "episodes":  72,
+                                 "matched_blocks":  36,
+                                 "scenarios":  6,
+                                 "arms":  2,
+                                 "exact_violation_area_pairs":  31,
+                                 "published_results_verification":  "PASS"
+                             },
+    "controller_tests":  {
+                             "passed":  185,
+                             "total":  185,
+                             "status":  "PASS"
+                         },
+    "python_environment":  {
+                               "version":  "3.14.6",
+                               "dependency_check":  "PASS",
+                               "required_imports":  "PASS"
+                           },
+    "application_smoke":  {
+                              "clean_images_built":  3,
+                              "clean_images_expected":  3,
+                              "end_to_end_request":  "PASS",
+                              "compose_cleanup":  "PASS",
+                              "remaining_compose_containers":  0,
+                              "kubernetes_mutations":  0,
+                              "status":  "PASS"
+                          },
+    "transcript":  {
+                       "filename":  "application-smoke-transcript-20261122T211859.txt",
+                       "sha256":  "D005CC561C156909917F1BC89AA61A4A78DFA20DBC46186F43EB7D16A2BAC3C9",
+                       "retained_as_generated_evidence":  true
+                   },
+    "conclusion":  "Published results, controller tests, clean image builds, and the Docker Compose end-to-end application workflow passed."
+}
