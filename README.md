@@ -1,4 +1,4 @@
-# Recovery-Budget-Aware Adaptive Control for SLO-Constrained Kubernetes Microservices
+# SLO-Aware Recovery-Stage-Adaptive Control for Kubernetes Micro-services under Dynamic Workloads
 
 This repository contains the application, Kubernetes configurations,
 controllers, experiment packages, compact evidence, analysis code, figures, and

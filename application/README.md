@@ -1,7 +1,7 @@
 # NET 470 V3 clean-start microservices
 
 This repository is the fresh three-service application for the research project
-SLO-Aware Recovery-Stage-Adaptive Control for Kubernetes Microservices under
+SLO-Aware Recovery-Stage-Adaptive Control for Kubernetes Micro-services under
 Dynamic Workloads. It is qualification software, not formal experimental
 evidence. All legacy scripts, manifests, workloads, thresholds and results are
 excluded.

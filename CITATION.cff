@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or evaluation package, please cite it."
-title: "Recovery-Budget-Aware Adaptive Control for SLO-Constrained Kubernetes Microservices"
+title: "SLO-Aware Recovery-Stage-Adaptive Control for Kubernetes Micro-services under Dynamic Workloads"
 type: software
 authors:
   - family-names: "Mohammed"
