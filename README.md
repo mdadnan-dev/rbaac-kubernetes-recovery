@@ -2,7 +2,7 @@
 
 This repository contains the application, Kubernetes configurations,
 controllers, experiment packages, compact evidence, analysis code, figures, and
-six-page final report for a NET 470 research project at DePaul University.
+final paper and presentation for a NET 470 research project at DePaul University.
 
 ## Main finding
 
@@ -59,8 +59,8 @@ A consolidated directory guide is available in [`results/README.md`](results/REA
 - `analysis/`: analysis programs and compact final tables.
 - `figures/`: publication figures grouped by evaluation family.
 - `evidence/`: public audit, checksums, evidence scope, and exclusions.
-- `paper/final/`: current six-page R22 PDF and publication files.
-- `paper/overleaf-r22/`: current Overleaf source.
+- `paper/final/`: finalized research paper PDF and Overleaf source package.
+- `presentation/`: finalized PowerPoint presentation.
 - `docs/`: environment, reproducibility guide, and limitations.
 - `tests/`: test instructions; component tests also live beside their code.
 
@@ -81,15 +81,16 @@ admission control, or bounded server concurrency. Diagnosis accuracy is not
 estimated because the frozen action schema lacks an independent diagnosed-stage
 label. These limitations are preserved rather than hidden.
 
-## Report
+## Final submission artifacts
 
-The current six-page report is
-[`paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf`](paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf).
+- Final paper: [`paper/final/NET470_Final_Research_Paper_Final.pdf`](paper/final/NET470_Final_Research_Paper_Final.pdf)
+- Overleaf source package: [`paper/final/NET470_Final_Research_Paper_Overleaf_Source.zip`](paper/final/NET470_Final_Research_Paper_Overleaf_Source.zip)
+- PowerPoint presentation: [`presentation/NET470_Final_Research_Presentation.pptx`](presentation/NET470_Final_Research_Presentation.pptx)
+- Presentation recording: [NET 470 Final Paper and Presentation release](https://github.com/mdadnan-dev/rbaac-kubernetes-recovery/releases/tag/net470-final-submission)
+
 ## Publication and evaluated evidence
 
 - Repository: https://github.com/mdadnan-dev/rbaac-kubernetes-recovery
-- Final paper: paper/final/NET470_RBAAC_Final_Paper_R22_References_6Pages.pdf
-- Overleaf source: paper/overleaf-r22/
 - Balanced evaluation: 72 valid episodes in 36 matched C2/RBAAC blocks
 - SLO-violation area: 31 exact matched pairs; four right-censored lower bounds; one missing reconciliation
-- Violation-area outputs: results/rbaac-violation-area/
+- Violation-area outputs: [`results/rbaac-violation-area/`](results/rbaac-violation-area/)
